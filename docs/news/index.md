@@ -1,5 +1,10 @@
 # Changelog
 
+## gDRplots 1.1.3 - 2026-11-30
+
+- add the `fit_id` and `solver` columns to the fits table of
+  [`get_provenance_tables()`](https://gdrplatform.github.io/gDRplots/reference/get_provenance_tables.md)
+
 ## gDRplots 1.1.2 - 2026-11-26
 
 - use [`deparse1()`](https://rdrr.io/r/base/deparse.html) instead of

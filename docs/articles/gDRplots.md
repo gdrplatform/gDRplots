@@ -1073,7 +1073,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] gDRutils_1.13.5  gDRplots_1.1.2   BiocStyle_2.40.0
+#> [1] gDRutils_1.13.11 gDRplots_1.1.3   BiocStyle_2.40.0
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                
@@ -1085,7 +1085,7 @@ sessionInfo()
 #>  [13] backports_1.5.1             XVector_0.52.0             
 #>  [15] labeling_0.4.3              rmarkdown_2.32             
 #>  [17] preprocessCore_1.74.0       ragg_1.5.2                 
-#>  [19] purrr_1.2.2                 xfun_0.62                  
+#>  [19] purrr_1.2.2                 xfun_0.63                  
 #>  [21] MultiAssayExperiment_1.38.0 cachem_1.1.0               
 #>  [23] jsonlite_2.0.0              DelayedArray_0.38.2        
 #>  [25] irlba_2.4.1                 parallel_4.6.2             
@@ -1097,7 +1097,7 @@ sessionInfo()
 #>  [37] Seqinfo_1.2.0               bookdown_0.48              
 #>  [39] SummarizedExperiment_1.42.0 iterators_1.0.14           
 #>  [41] knitr_1.52                  WGCNA_1.74                 
-#>  [43] charport_0.2.0              base64enc_0.1-6            
+#>  [43] charport_0.3.0              base64enc_0.1-6            
 #>  [45] R.utils_2.13.0              IRanges_2.46.0             
 #>  [47] Matrix_1.7-6                splines_4.6.2              
 #>  [49] nnet_7.3-21                 tidyselect_1.2.1           
@@ -1116,7 +1116,7 @@ sessionInfo()
 #>  [75] invgamma_1.2                truncnorm_1.0-9            
 #>  [77] S4Vectors_0.50.3            ggplot2_4.0.4              
 #>  [79] scales_1.4.0                ashr_2.2-63                
-#>  [81] qs2_0.4.0                   glue_1.8.1                 
+#>  [81] qs2_0.5.0                   glue_1.8.1                 
 #>  [83] pheatmap_1.0.13             Hmisc_5.3-1                
 #>  [85] tools_4.6.2                 data.table_1.18.6.1        
 #>  [87] fs_2.1.0                    fastcluster_1.3.0          
