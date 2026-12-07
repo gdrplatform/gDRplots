@@ -11,7 +11,8 @@ prep_pheatmap_matrix(
   metric = "xc50",
   fit_source = "gDR",
   experiment_type = gDRutils::get_supported_experiments("sa"),
-  remove_na_only = TRUE
+  remove_na_only = TRUE,
+  series_col = gDRutils::get_env_identifiers("concentration2")
 )
 ```
 
@@ -51,6 +52,12 @@ prep_pheatmap_matrix(
 
   logical flag; if `TRUE` (default), rows and columns with only missing
   values are removed from the matrix
+
+- series_col:
+
+  string name of the column that tells the series of a drug pair apart
+  for `experiment_type = "co-dilution"`; see
+  [`pheatmap_with_anno_cd`](https://gdrplatform.github.io/gDRplots/reference/pheatmap_with_anno_cd.md)
 
 ## Value
 

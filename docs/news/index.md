@@ -1,5 +1,11 @@
 # Changelog
 
+## gDRplots 1.1.4 - 2026-12-03
+
+- add `series_col` to
+  [`pheatmap_with_anno_cd()`](https://gdrplatform.github.io/gDRplots/reference/pheatmap_with_anno_cd.md)
+  to key the rows by the dose ratio or the fixed concentration of a fit
+
 ## gDRplots 1.1.3 - 2026-11-30
 
 - add the `fit_id` and `solver` columns to the fits table of

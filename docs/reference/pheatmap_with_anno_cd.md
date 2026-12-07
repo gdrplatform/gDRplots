@@ -1,6 +1,8 @@
 # Plot pretty heatmap with annotations for co-dilution data
 
-Plot pretty heatmap with annotations for co-dilution data
+The rows of the heatmap are the series of the drug pairs, named
+`"DrugName x DrugName_2__<series_col>"`, and the columns are the cell
+lines.
 
 ## Usage
 
@@ -18,7 +20,8 @@ pheatmap_with_anno_cd(
   distfun = compute_distances,
   annotation_row = NULL,
   annotation_col = NULL,
-  annotation_colors = NULL
+  annotation_colors = NULL,
+  series_col = gDRutils::get_env_identifiers("concentration2")
 )
 ```
 
@@ -28,7 +31,10 @@ pheatmap_with_anno_cd(
 
   `data.table` representing data from the `Metrics` assay, outputted by
   [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html)
-  and co-dilution `SummarizedExperiment`
+  and co-dilution `SummarizedExperiment`, or combination
+  `SummarizedExperiment` reduced to one series per drug pair,
+  `series_col` value and cell line (for example the rows of one
+  `dilution_drug`)
 
 - normalization_type:
 
@@ -84,7 +90,7 @@ pheatmap_with_anno_cd(
   `data.table` that specifies the annotations shown on the left side of
   the heatmap. Each row defines the features for a specific row. The
   rows in the data and in the annotation are matched using corresponding
-  names from the required `DrugName`, `DrugName_2` and `Concentration_2`
+  names from the required `DrugName`, `DrugName_2` and `series_col`
   columns. Note that color schemes takes into account if the variable is
   continuous or discrete.
 
@@ -105,6 +111,14 @@ pheatmap_with_anno_cd(
   vector with valid color name for each value described in
   `annotation_row` and in `annotation_col`, respectively. Not described
   elements will be colored by default.
+
+- series_col:
+
+  string name of the column that tells the series of a drug pair apart:
+  `"Concentration_2"` (default, the concentration of drug 2), `"ratio"`
+  (the dose ratio of the co-dilution fits of a combination experiment)
+  or `"cotrt_value"` (the fixed concentration of the co-treatment fits
+  of a combination experiment)
 
 ## Value
 
@@ -184,4 +198,12 @@ output <- pheatmap_with_anno_cd(dt_metrics = dt_metrics,
 hm_3 <- output[["heatmap"]]
 patchwork::wrap_elements(hm_3[["gtable"]])
 
+
+# co-dilution and co-treatment fits of a combination experiment
+se_combo <- gDRutils::get_synthetic_data("combo_matrix_small")[[gDRutils::get_supported_experiments("combo")]]
+dt_combo <- gDRutils::convert_se_assay_to_dt(se = se_combo, assay_name = "Metrics")
+output <- pheatmap_with_anno_cd(dt_metrics = dt_combo[dilution_drug == "codilution"],
+                                series_col = "ratio")
+output <- pheatmap_with_anno_cd(dt_metrics = dt_combo[dilution_drug == "drug_1"],
+                                series_col = "cotrt_value")
 ```

@@ -1073,13 +1073,13 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] gDRutils_1.13.11 gDRplots_1.1.3   BiocStyle_2.40.0
+#> [1] gDRutils_1.13.12 gDRplots_1.1.4   BiocStyle_2.40.0
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                
 #>   [3] magrittr_2.0.5              otel_0.3.0                 
 #>   [5] matrixStats_1.5.0           compiler_4.6.2             
-#>   [7] mgcv_1.9-4                  systemfonts_1.3.4          
+#>   [7] mgcv_1.9-4                  systemfonts_1.3.5          
 #>   [9] vctrs_0.7.3                 stringr_1.6.0              
 #>  [11] pkgconfig_2.0.3             fastmap_1.2.0              
 #>  [13] backports_1.5.1             XVector_0.52.0             
@@ -1106,7 +1106,7 @@ sessionInfo()
 #>  [55] codetools_0.2-20            lattice_0.23-1             
 #>  [57] tibble_3.3.1                Biobase_2.72.0             
 #>  [59] withr_3.0.3                 BumpyMatrix_1.20.0         
-#>  [61] S7_1.0.0                    evaluate_1.0.5             
+#>  [61] S7_1.0.1                    evaluate_1.0.5             
 #>  [63] foreign_0.8-92              desc_1.4.3                 
 #>  [65] survival_3.8-12             RcppParallel_6.2.1         
 #>  [67] pillar_1.11.1               BiocManager_1.30.27        
@@ -1114,10 +1114,10 @@ sessionInfo()
 #>  [71] checkmate_2.3.4             foreach_1.5.2              
 #>  [73] stats4_4.6.2                generics_0.1.4             
 #>  [75] invgamma_1.2                truncnorm_1.0-9            
-#>  [77] S4Vectors_0.50.3            ggplot2_4.0.4              
+#>  [77] S4Vectors_0.50.3            ggplot2_4.0.5              
 #>  [79] scales_1.4.0                ashr_2.2-63                
 #>  [81] qs2_0.5.0                   glue_1.8.1                 
-#>  [83] pheatmap_1.0.13             Hmisc_5.3-1                
+#>  [83] pheatmap_1.0.13             Hmisc_5.3-2                
 #>  [85] tools_4.6.2                 data.table_1.18.6.1        
 #>  [87] fs_2.1.0                    fastcluster_1.3.0          
 #>  [89] grid_4.6.2                  impute_1.86.0              
