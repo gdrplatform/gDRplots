@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +50,8 @@
 <span>  colors_vec <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  plot_averaged_flag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  plot_fit_flag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  fit_source <span class="op">=</span> <span class="st">"gDR"</span></span>
+<span>  fit_source <span class="op">=</span> <span class="st">"gDR"</span>,</span>
+<span>  keep_all_groups <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -106,6 +107,14 @@ missing, or extra entries fall back to the default palette
 
 <dt id="arg-fit-source">fit_source<a class="anchor" aria-label="anchor" href="#arg-fit-source"></a></dt>
 <dd><p>string source name for metrics</p></dd>
+
+
+<dt id="arg-keep-all-groups">keep_all_groups<a class="anchor" aria-label="anchor" href="#arg-keep-all-groups"></a></dt>
+<dd><p>logical flag; if <code>TRUE</code>, the legend keeps every entry of
+<code>group_names</code> in the given order, also the ones without data in this plot, so that
+plots of the same groups have the same legend and colours; it has an effect only when
+<code>group_names</code> is given, and an empty plot (no data for <code>selection_name</code>) has no
+legend either way</p></dd>
 
 </dl></div>
     <div class="section level2">

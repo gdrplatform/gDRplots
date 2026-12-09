@@ -61,6 +61,8 @@ Function to plot averaged values heatmaps for combo data
 - [`plot_dose_response_combo_panel()`](https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_combo_panel.md)
   : Plot panel with drug response curves for single-agent data to
   control quality of the data
+- [`plot_dose_response_combo_series()`](https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_combo_series.md)
+  : Plot dose-response curves of a co-dilution or co-treatment drug pair
 
 ## Quality control plots for Processing Report
 

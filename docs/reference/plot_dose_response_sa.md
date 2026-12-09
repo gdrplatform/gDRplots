@@ -15,7 +15,8 @@ plot_dose_response_sa(
   colors_vec = NULL,
   plot_averaged_flag = TRUE,
   plot_fit_flag = TRUE,
-  fit_source = "gDR"
+  fit_source = "gDR",
+  keep_all_groups = FALSE
 )
 ```
 
@@ -72,6 +73,14 @@ plot_dose_response_sa(
 - fit_source:
 
   string source name for metrics
+
+- keep_all_groups:
+
+  logical flag; if `TRUE`, the legend keeps every entry of `group_names`
+  in the given order, also the ones without data in this plot, so that
+  plots of the same groups have the same legend and colours; it has an
+  effect only when `group_names` is given, and an empty plot (no data
+  for `selection_name`) has no legend either way
 
 ## Value
 

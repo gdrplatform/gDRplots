@@ -31,9 +31,11 @@
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-describe_settings.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-fill_pheatmap_annotation.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-format_dose_list.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_codilution_series.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_combo_curves_colors.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_combo_panel_type.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_combo_score_breaks.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_cotreatment_series.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_data_type.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_excess_palette.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_gradient_colors.html</loc></url>
@@ -41,6 +43,7 @@
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_info_from_names.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_iso_colors.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_n_top_asssoc.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_pair_tables.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_pheatmap_cluster_param.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_pheatmap_fontsize.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_pheatmap_number_color.html</loc></url>
@@ -101,6 +104,7 @@
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/plot_combination_index.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_combo.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_combo_panel.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_combo_series.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_sa.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_sa_by_CLs.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_sa_by_drugs.html</loc></url>

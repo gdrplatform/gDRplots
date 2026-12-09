@@ -1,5 +1,14 @@
 # Changelog
 
+## gDRplots 1.1.5 - 2026-12-07
+
+- add
+  [`plot_dose_response_combo_series()`](https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_combo_series.md)
+  to draw the curves of a co-dilution or co-treatment drug pair
+- add `keep_all_groups` to
+  [`plot_dose_response_sa()`](https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_sa.md)
+  to keep every requested group in the legend
+
 ## gDRplots 1.1.4 - 2026-12-03
 
 - add `series_col` to
