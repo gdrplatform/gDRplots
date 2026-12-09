@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -164,23 +164,24 @@ cell lines.</p>
 <span>                       col <span class="op">=</span> <span class="st">"xc50"</span>,</span>
 <span>                       capping_fold <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
 <ul>
-<li>codilution experiment (synthetic data)</li>
+<li>co-dilution data (synthetic data), a combination experiment with one
+dose ratio per drug pair</li>
 </ul>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mae</span> <span class="op">&lt;-</span> <span class="fu">get_synthetic_data</span><span class="op">(</span><span class="st">"combo_codilution_small"</span><span class="op">)</span></span>
-<span><span class="va">cd_name</span> <span class="op">&lt;-</span> <span class="fu">get_supported_experiments</span><span class="op">(</span><span class="st">"cd"</span><span class="op">)</span></span>
-<span><span class="va">se_cd</span> <span class="op">&lt;-</span> <span class="va">mae</span><span class="op">[[</span><span class="va">cd_name</span><span class="op">]</span><span class="op">]</span></span>
+<span><span class="va">se_cd</span> <span class="op">&lt;-</span> <span class="va">mae</span><span class="op">[[</span><span class="fu">get_supported_experiments</span><span class="op">(</span><span class="st">"combo"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span>
 <span></span>
 <span><span class="va">dt_norm_cd</span> <span class="op">&lt;-</span></span>
 <span>  <span class="fu">convert_se_assay_to_dt</span><span class="op">(</span>se <span class="op">=</span> <span class="va">se_cd</span>,</span>
 <span>                         assay_name <span class="op">=</span>  <span class="st">"Normalized"</span>,</span>
 <span>                         unify_metadata <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>                         merge_additional_variables <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co"># the co-dilution fits, along the total concentration of each dose ratio</span></span>
 <span><span class="va">dt_metrics_cd</span> <span class="op">&lt;-</span></span>
 <span>  <span class="fu">convert_se_assay_to_dt</span><span class="op">(</span>se <span class="op">=</span> <span class="va">se_cd</span>,</span>
 <span>                         assay_name <span class="op">=</span> <span class="st">"Metrics"</span>,</span>
 <span>                         unify_metadata <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>                         merge_additional_variables <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>                         merge_additional_variables <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="va">dilution_drug</span> <span class="op">==</span> <span class="st">"codilution"</span><span class="op">]</span></span>
 <span><span class="va">dt_average_cd</span> <span class="op">&lt;-</span></span>
 <span>  <span class="fu">convert_se_assay_to_dt</span><span class="op">(</span>se <span class="op">=</span> <span class="va">se_cd</span>,</span>
 <span>                         assay_name <span class="op">=</span> <span class="st">"Averaged"</span>,</span>
@@ -337,11 +338,11 @@ data: a matrix and annotation vectors.</p>
 <table class="table">
 <colgroup>
 <col width="18%">
-<col width="14%">
-<col width="14%">
-<col width="14%">
-<col width="12%">
-<col width="12%">
+<col width="13%">
+<col width="13%">
+<col width="13%">
+<col width="13%">
+<col width="13%">
 <col width="12%">
 </colgroup>
 <thead><tr class="header">
@@ -356,74 +357,74 @@ data: a matrix and annotation vectors.</p>
 <tbody>
 <tr class="odd">
 <td align="left">cellline_BC</td>
-<td align="right">0.0998809</td>
-<td align="right">0.5089319</td>
-<td align="right">0.3520659</td>
+<td align="right">0.1052624</td>
 <td align="right">Inf</td>
 <td align="right">Inf</td>
+<td align="right">0.3918934</td>
+<td align="right">3.9196567</td>
 <td align="right">Inf</td>
 </tr>
 <tr class="even">
 <td align="left">cellline_FD</td>
-<td align="right">0.0168777</td>
-<td align="right">0.0185318</td>
-<td align="right">0.0901472</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
+<td align="right">0.0152784</td>
+<td align="right">0.0147872</td>
+<td align="right">0.1253890</td>
+<td align="right">0.0659987</td>
+<td align="right">4.4365303</td>
 <td align="right">Inf</td>
 </tr>
 <tr class="odd">
 <td align="left">cellline_JE</td>
-<td align="right">0.1519077</td>
-<td align="right">0.2153215</td>
-<td align="right">0.3027943</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
+<td align="right">0.1560083</td>
+<td align="right">0.2606441</td>
+<td align="right">0.4330514</td>
+<td align="right">0.2786077</td>
+<td align="right">7.0374791</td>
 <td align="right">Inf</td>
 </tr>
 <tr class="even">
 <td align="left">cellline_NE</td>
-<td align="right">0.0146204</td>
-<td align="right">0.0405016</td>
-<td align="right">0.1531716</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
+<td align="right">0.0148729</td>
+<td align="right">0.0440202</td>
+<td align="right">0.3128852</td>
+<td align="right">0.0743201</td>
+<td align="right">3.2254871</td>
 <td align="right">Inf</td>
 </tr>
 <tr class="odd">
 <td align="left">cellline_AA</td>
-<td align="right">0.0807604</td>
-<td align="right">Inf</td>
-<td align="right">0.0519747</td>
 <td align="right">Inf</td>
 <td align="right">Inf</td>
+<td align="right">Inf</td>
+<td align="right">Inf</td>
+<td align="right">0.5021609</td>
 <td align="right">Inf</td>
 </tr>
 <tr class="even">
 <td align="left">cellline_EA</td>
 <td align="right">Inf</td>
 <td align="right">Inf</td>
-<td align="right">0.0679622</td>
+<td align="right">0.0822193</td>
 <td align="right">Inf</td>
 <td align="right">Inf</td>
 <td align="right">Inf</td>
 </tr>
 <tr class="odd">
 <td align="left">cellline_IB</td>
-<td align="right">0.0124117</td>
-<td align="right">0.0027211</td>
-<td align="right">0.0256661</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
+<td align="right">0.0123047</td>
+<td align="right">0.0022194</td>
+<td align="right">0.0245517</td>
+<td align="right">0.4185500</td>
+<td align="right">6.2151874</td>
 <td align="right">Inf</td>
 </tr>
 <tr class="even">
 <td align="left">cellline_MC</td>
-<td align="right">0.0424780</td>
-<td align="right">0.0135922</td>
-<td align="right">0.0207424</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
+<td align="right">0.0640923</td>
+<td align="right">0.0144171</td>
+<td align="right">0.0244059</td>
+<td align="right">0.0223315</td>
+<td align="right">3.3809181</td>
 <td align="right">Inf</td>
 </tr>
 </tbody>
@@ -480,8 +481,12 @@ colored.</p>
 <div class="section level4">
 <h4 id="co-dilution-data">Co-dilution Data<a class="anchor" aria-label="anchor" href="#co-dilution-data"></a>
 </h4>
-<p>The <strong>pheatmap_with_anno_cd</strong> function is dedicated to
-co-dilution experiments to generate a heatmap.</p>
+<p>The <strong>pheatmap_with_anno_cd</strong> function generates a
+heatmap of the co-dilution or co-treatment fits of a combination
+experiment, with one column per drug pair and dose series.
+<code>series_col</code> names the column that tells the series apart:
+<code>ratio</code> for co-dilution fits and <code>cotrt_value</code> for
+co-treatment fits.</p>
 <p>Additionally, rows are annotated by <code>Tissue</code> and columns -
 by <code>drug MOA</code> and <code>drug MOA 2</code>. Users can also use
 their own annotations.</p>
@@ -491,11 +496,12 @@ data: a matrix and annotation vectors.</p>
 <code class="sourceCode R"><span><span class="va">annotation_manual_col</span> <span class="op">&lt;-</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">dt_metrics_cd</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CellLineName"</span>, <span class="st">"Tissue"</span><span class="op">)</span>, with <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">annotation_manual_row</span> <span class="op">&lt;-</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">dt_metrics_cd</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DrugName"</span>, <span class="st">"DrugName_2"</span>, <span class="st">"Concentration_2"</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">dt_metrics_cd</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DrugName"</span>, <span class="st">"DrugName_2"</span>, <span class="st">"ratio"</span>,</span>
 <span>                           <span class="st">"drug_moa"</span>, <span class="st">"drug_moa_2"</span><span class="op">)</span>, with <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">output</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pheatmap_with_anno_cd.html">pheatmap_with_anno_cd</a></span><span class="op">(</span></span>
 <span>  dt_metrics <span class="op">=</span> <span class="va">dt_metrics_cd</span>,</span>
+<span>  series_col <span class="op">=</span> <span class="st">"ratio"</span>,</span>
 <span>  annotation_row <span class="op">=</span> <span class="va">annotation_manual_row</span>,</span>
 <span>  annotation_col <span class="op">=</span> <span class="va">annotation_manual_col</span><span class="op">)</span></span>
 <span><span class="va">hm</span> <span class="op">&lt;-</span> <span class="va">output</span><span class="op">[[</span><span class="st">"heatmap"</span><span class="op">]</span><span class="op">]</span></span>
@@ -506,124 +512,28 @@ data: a matrix and annotation vectors.</p>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">output</span><span class="op">[[</span><span class="st">"data"</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="st">"matrix"</span><span class="op">]</span><span class="op">]</span>, escape <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <colgroup>
-<col width="1%">
-<col width="3%">
-<col width="4%">
-<col width="3%">
-<col width="4%">
-<col width="2%">
-<col width="4%">
-<col width="2%">
-<col width="4%">
-<col width="2%">
-<col width="3%">
-<col width="4%">
-<col width="3%">
-<col width="4%">
-<col width="2%">
-<col width="4%">
-<col width="2%">
-<col width="4%">
-<col width="2%">
-<col width="3%">
-<col width="4%">
-<col width="3%">
-<col width="4%">
-<col width="2%">
-<col width="4%">
-<col width="2%">
-<col width="4%">
-<col width="2%">
+<col width="15%">
+<col width="28%">
+<col width="28%">
+<col width="28%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">CellLineName</th>
-<th align="right">drug_002 x drug_001__5e-04</th>
-<th align="right">drug_002 x drug_001__0.00158113883008419</th>
-<th align="right">drug_002 x drug_001__0.005</th>
-<th align="right">drug_002 x drug_001__0.0158113883008419</th>
-<th align="right">drug_002 x drug_001__0.05</th>
-<th align="right">drug_002 x drug_001__0.158113883008419</th>
-<th align="right">drug_002 x drug_001__0.5</th>
-<th align="right">drug_002 x drug_001__1.58113883008419</th>
-<th align="right">drug_002 x drug_001__5</th>
-<th align="right">drug_003 x drug_001__5e-04</th>
-<th align="right">drug_003 x drug_001__0.00158113883008419</th>
-<th align="right">drug_003 x drug_001__0.005</th>
-<th align="right">drug_003 x drug_001__0.0158113883008419</th>
-<th align="right">drug_003 x drug_001__0.05</th>
-<th align="right">drug_003 x drug_001__0.158113883008419</th>
-<th align="right">drug_003 x drug_001__0.5</th>
-<th align="right">drug_003 x drug_001__1.58113883008419</th>
-<th align="right">drug_003 x drug_001__5</th>
-<th align="right">drug_004 x drug_001__5e-04</th>
-<th align="right">drug_004 x drug_001__0.00158113883008419</th>
-<th align="right">drug_004 x drug_001__0.005</th>
-<th align="right">drug_004 x drug_001__0.0158113883008419</th>
-<th align="right">drug_004 x drug_001__0.05</th>
-<th align="right">drug_004 x drug_001__0.158113883008419</th>
-<th align="right">drug_004 x drug_001__0.5</th>
-<th align="right">drug_004 x drug_001__1.58113883008419</th>
-<th align="right">drug_004 x drug_001__5</th>
+<th align="right">drug_002 x drug_001__1</th>
+<th align="right">drug_003 x drug_001__1</th>
+<th align="right">drug_004 x drug_001__1</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td align="left">cellline_AA</td>
+<td align="right">0.0233541</td>
 <td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
+<td align="right">0.1048491</td>
 </tr>
 <tr class="even">
 <td align="left">cellline_BA</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">-Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
-<td align="right">Inf</td>
+<td align="right">0.0099731</td>
+<td align="right">0.0101126</td>
 <td align="right">Inf</td>
 </tr>
 </tbody>
@@ -684,99 +594,99 @@ data: a matrix and annotation vectors.</p>
 <tbody>
 <tr class="odd">
 <td align="left">cellline_BC</td>
-<td align="right">0.1629549</td>
-<td align="right">0.2391309</td>
-<td align="right">0.1122795</td>
-<td align="right">0.1927869</td>
-<td align="right">0.0025359</td>
-<td align="right">0.0354149</td>
-<td align="right">0.2806001</td>
-<td align="right">0.1828185</td>
-<td align="right">0.0028511</td>
+<td align="right">0.3250825</td>
+<td align="right">0.2206788</td>
+<td align="right">0.2805269</td>
+<td align="right">0.2230141</td>
+<td align="right">0.0712963</td>
+<td align="right">0.0718352</td>
+<td align="right">0.3324640</td>
+<td align="right">0.2846672</td>
+<td align="right">0.0807799</td>
 </tr>
 <tr class="even">
 <td align="left">cellline_FD</td>
-<td align="right">0.3059811</td>
-<td align="right">0.3311522</td>
-<td align="right">0.1721155</td>
-<td align="right">0.2516077</td>
-<td align="right">0.0102907</td>
-<td align="right">0.0189999</td>
-<td align="right">0.4109794</td>
-<td align="right">0.1992869</td>
-<td align="right">0.0033507</td>
+<td align="right">0.4460584</td>
+<td align="right">0.4086726</td>
+<td align="right">0.3141642</td>
+<td align="right">0.2754219</td>
+<td align="right">0.0988821</td>
+<td align="right">0.0997705</td>
+<td align="right">0.4833633</td>
+<td align="right">0.2759106</td>
+<td align="right">0.0946595</td>
 </tr>
 <tr class="odd">
 <td align="left">cellline_JE</td>
-<td align="right">0.4327245</td>
-<td align="right">0.4883602</td>
-<td align="right">0.0173143</td>
-<td align="right">0.0254197</td>
-<td align="right">0.0122437</td>
-<td align="right">0.0070186</td>
-<td align="right">0.5083482</td>
-<td align="right">0.0276829</td>
-<td align="right">0.0146787</td>
+<td align="right">0.3152118</td>
+<td align="right">0.3124035</td>
+<td align="right">0.2112115</td>
+<td align="right">0.2446640</td>
+<td align="right">0.0417085</td>
+<td align="right">0.0482772</td>
+<td align="right">0.3028960</td>
+<td align="right">0.2193810</td>
+<td align="right">0.0557668</td>
 </tr>
 <tr class="even">
 <td align="left">cellline_NE</td>
-<td align="right">0.1686271</td>
-<td align="right">0.2890648</td>
-<td align="right">0.0139545</td>
-<td align="right">0.0066086</td>
-<td align="right">0.0003437</td>
-<td align="right">0.0068894</td>
-<td align="right">0.5039150</td>
-<td align="right">0.0099750</td>
-<td align="right">-0.0019300</td>
+<td align="right">0.3889737</td>
+<td align="right">0.4451804</td>
+<td align="right">0.1986586</td>
+<td align="right">0.3119358</td>
+<td align="right">0.1596466</td>
+<td align="right">0.1976345</td>
+<td align="right">0.3697613</td>
+<td align="right">0.3388196</td>
+<td align="right">0.2194401</td>
 </tr>
 <tr class="odd">
 <td align="left">cellline_AA</td>
-<td align="right">0.0544359</td>
-<td align="right">0.0572054</td>
-<td align="right">0.2606452</td>
-<td align="right">0.2771821</td>
-<td align="right">0.0590341</td>
-<td align="right">0.0238157</td>
-<td align="right">0.0543908</td>
-<td align="right">0.2561507</td>
-<td align="right">0.0637375</td>
+<td align="right">0.2102779</td>
+<td align="right">0.1753404</td>
+<td align="right">0.2996865</td>
+<td align="right">0.1438098</td>
+<td align="right">0.0234375</td>
+<td align="right">0.0258629</td>
+<td align="right">0.1945705</td>
+<td align="right">0.3030038</td>
+<td align="right">0.0216178</td>
 </tr>
 <tr class="even">
 <td align="left">cellline_EA</td>
-<td align="right">0.2252188</td>
-<td align="right">0.1987985</td>
-<td align="right">0.0559293</td>
-<td align="right">0.0636863</td>
-<td align="right">0.0035630</td>
-<td align="right">-0.0024679</td>
-<td align="right">0.1682231</td>
-<td align="right">0.0188223</td>
-<td align="right">0.0010016</td>
+<td align="right">0.1000733</td>
+<td align="right">0.1757906</td>
+<td align="right">0.0978703</td>
+<td align="right">0.1732797</td>
+<td align="right">0.1008047</td>
+<td align="right">0.0974756</td>
+<td align="right">0.2186425</td>
+<td align="right">0.1465606</td>
+<td align="right">0.0719322</td>
 </tr>
 <tr class="odd">
 <td align="left">cellline_IB</td>
-<td align="right">0.1888042</td>
-<td align="right">0.0944507</td>
-<td align="right">0.0389184</td>
-<td align="right">0.0903937</td>
-<td align="right">0.0284340</td>
-<td align="right">0.0943719</td>
-<td align="right">0.2691584</td>
-<td align="right">0.0588697</td>
-<td align="right">0.0684896</td>
+<td align="right">0.3657049</td>
+<td align="right">0.2617234</td>
+<td align="right">0.1574302</td>
+<td align="right">0.1227185</td>
+<td align="right">0.0733223</td>
+<td align="right">0.1109062</td>
+<td align="right">0.4566153</td>
+<td align="right">0.2021029</td>
+<td align="right">0.0978915</td>
 </tr>
 <tr class="even">
 <td align="left">cellline_MC</td>
-<td align="right">0.3994902</td>
-<td align="right">0.2490723</td>
-<td align="right">0.0197438</td>
-<td align="right">0.0562492</td>
-<td align="right">-0.0021442</td>
-<td align="right">0.0072802</td>
-<td align="right">0.3064514</td>
-<td align="right">0.0658768</td>
-<td align="right">0.0126291</td>
+<td align="right">0.3842414</td>
+<td align="right">0.4701004</td>
+<td align="right">0.2206006</td>
+<td align="right">0.3143795</td>
+<td align="right">0.1331422</td>
+<td align="right">0.1794262</td>
+<td align="right">0.4557050</td>
+<td align="right">0.3174119</td>
+<td align="right">0.1719641</td>
 </tr>
 </tbody>
 </table>
@@ -1303,7 +1213,7 @@ selected metadata and selected metric using
 <span><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; other attached packages:</span></span>
-<span><span class="co">#&gt; [1] gDRutils_1.13.13 gDRplots_1.1.5   BiocStyle_2.40.0</span></span>
+<span><span class="co">#&gt; [1] gDRutils_1.13.14 gDRplots_1.1.6   BiocStyle_2.40.0</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
 <span><span class="co">#&gt;   [1] gridExtra_2.3.1             rlang_1.3.0                </span></span>

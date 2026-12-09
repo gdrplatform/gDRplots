@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -169,11 +169,12 @@ fixed concentration of the co-treatment fits of a combination experiment)</p></d
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">mae</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"combo_codilution_small"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="va">mae</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"cd"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="va">mae</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"combo"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="co"># the co-dilution fits: one series per drug pair and dose ratio</span></span></span>
 <span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span>se <span class="op">=</span> <span class="va">se</span>,</span></span>
-<span class="r-in"><span>                                               assay_name <span class="op">=</span> <span class="st">"Metrics"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                                               assay_name <span class="op">=</span> <span class="st">"Metrics"</span><span class="op">)</span><span class="op">[</span><span class="va">dilution_drug</span> <span class="op">==</span> <span class="st">"codilution"</span><span class="op">]</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">output</span> <span class="op">&lt;-</span> <span class="fu">pheatmap_with_anno_cd</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_metrics</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">output</span> <span class="op">&lt;-</span> <span class="fu">pheatmap_with_anno_cd</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_metrics</span>, series_col <span class="op">=</span> <span class="st">"ratio"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">hm_1</span> <span class="op">&lt;-</span> <span class="va">output</span><span class="op">[[</span><span class="st">"heatmap"</span><span class="op">]</span><span class="op">]</span></span></span>
 <span class="r-in"><span><span class="fu">patchwork</span><span class="fu">::</span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_elements.html" class="external-link">wrap_elements</a></span><span class="op">(</span><span class="va">hm_1</span><span class="op">[[</span><span class="st">"gtable"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="pheatmap_with_anno_cd-1.png" alt="" width="700" height="433"></span>
@@ -181,13 +182,14 @@ fixed concentration of the co-treatment fits of a combination experiment)</p></d
 <span class="r-in"><span><span class="va">annotation_manual_col</span> <span class="op">&lt;-</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">dt_metrics</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CellLineName"</span>, <span class="st">"Tissue"</span><span class="op">)</span>, with <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">annotation_manual_row</span> <span class="op">&lt;-</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">dt_metrics</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DrugName"</span>, <span class="st">"DrugName_2"</span>, <span class="st">"Concentration_2"</span>,</span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">dt_metrics</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DrugName"</span>, <span class="st">"DrugName_2"</span>, <span class="st">"ratio"</span>,</span></span>
 <span class="r-in"><span>                        <span class="st">"drug_moa"</span>, <span class="st">"drug_moa_2"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                    with <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">annotation_map</span> <span class="op">&lt;-</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="get_ann_color_map.html">get_ann_color_map</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">dt_metrics</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Tissue"</span>, <span class="st">"drug_moa"</span>, <span class="st">"drug_moa_2"</span><span class="op">)</span>, with <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">output</span> <span class="op">&lt;-</span> <span class="fu">pheatmap_with_anno_cd</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_metrics</span>,</span></span>
+<span class="r-in"><span>                                series_col <span class="op">=</span> <span class="st">"ratio"</span>,</span></span>
 <span class="r-in"><span>                                normalization_type <span class="op">=</span> <span class="st">"RV"</span>,</span></span>
 <span class="r-in"><span>                                metric <span class="op">=</span> <span class="st">"x_mean"</span>,</span></span>
 <span class="r-in"><span>                                colors_vec <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"darkblue"</span>, <span class="st">"grey90"</span><span class="op">)</span>,</span></span>
@@ -210,6 +212,7 @@ fixed concentration of the co-treatment fits of a combination experiment)</p></d
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">output</span> <span class="op">&lt;-</span> <span class="fu">pheatmap_with_anno_cd</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_metrics</span>,</span></span>
+<span class="r-in"><span>                                series_col <span class="op">=</span> <span class="st">"ratio"</span>,</span></span>
 <span class="r-in"><span>                                annotation_col <span class="op">=</span> <span class="va">annotation_manual</span>,</span></span>
 <span class="r-in"><span>                                annotation_colors <span class="op">=</span> <span class="va">annotation_map</span>,</span></span>
 <span class="r-in"><span>                                hm_title <span class="op">=</span> <span class="fu"><a href="get_hm_title.html">get_hm_title</a></span><span class="op">(</span></span></span>

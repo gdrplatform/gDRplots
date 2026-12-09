@@ -1,5 +1,10 @@
 # Changelog
 
+## gDRplots 1.1.6 - 2026-12-09
+
+- update the examples, vignette and tests for the co-dilution data of
+  gDRtestData, now combination experiments
+
 ## gDRplots 1.1.5 - 2026-12-07
 
 - add

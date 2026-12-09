@@ -86,23 +86,24 @@ dt_metrics_sa_capped <-
                        capping_fold = 5)
 ```
 
-- codilution experiment (synthetic data)
+- co-dilution data (synthetic data), a combination experiment with one
+  dose ratio per drug pair
 
 ``` r
 mae <- get_synthetic_data("combo_codilution_small")
-cd_name <- get_supported_experiments("cd")
-se_cd <- mae[[cd_name]]
+se_cd <- mae[[get_supported_experiments("combo")]]
 
 dt_norm_cd <-
   convert_se_assay_to_dt(se = se_cd,
                          assay_name =  "Normalized",
                          unify_metadata = TRUE,
                          merge_additional_variables = TRUE)
+# the co-dilution fits, along the total concentration of each dose ratio
 dt_metrics_cd <-
   convert_se_assay_to_dt(se = se_cd,
                          assay_name = "Metrics",
                          unify_metadata = TRUE,
-                         merge_additional_variables = TRUE)
+                         merge_additional_variables = TRUE)[dilution_drug == "codilution"]
 dt_average_cd <-
   convert_se_assay_to_dt(se = se_cd,
                          assay_name = "Averaged",
@@ -273,16 +274,16 @@ patchwork::wrap_elements(hm[["gtable"]])
 knitr::kable(output[["data"]][["matrix"]], escape = FALSE)
 ```
 
-| CellLineName |  drug_001 |  drug_002 |  drug_011 | drug_021 | drug_026 | drug_031 |
-|:-------------|----------:|----------:|----------:|---------:|---------:|---------:|
-| cellline_BC  | 0.0998809 | 0.5089319 | 0.3520659 |      Inf |      Inf |      Inf |
-| cellline_FD  | 0.0168777 | 0.0185318 | 0.0901472 |      Inf |      Inf |      Inf |
-| cellline_JE  | 0.1519077 | 0.2153215 | 0.3027943 |      Inf |      Inf |      Inf |
-| cellline_NE  | 0.0146204 | 0.0405016 | 0.1531716 |      Inf |      Inf |      Inf |
-| cellline_AA  | 0.0807604 |       Inf | 0.0519747 |      Inf |      Inf |      Inf |
-| cellline_EA  |       Inf |       Inf | 0.0679622 |      Inf |      Inf |      Inf |
-| cellline_IB  | 0.0124117 | 0.0027211 | 0.0256661 |      Inf |      Inf |      Inf |
-| cellline_MC  | 0.0424780 | 0.0135922 | 0.0207424 |      Inf |      Inf |      Inf |
+| CellLineName |  drug_001 |  drug_002 |  drug_011 |  drug_021 |  drug_026 | drug_031 |
+|:-------------|----------:|----------:|----------:|----------:|----------:|---------:|
+| cellline_BC  | 0.1052624 |       Inf |       Inf | 0.3918934 | 3.9196567 |      Inf |
+| cellline_FD  | 0.0152784 | 0.0147872 | 0.1253890 | 0.0659987 | 4.4365303 |      Inf |
+| cellline_JE  | 0.1560083 | 0.2606441 | 0.4330514 | 0.2786077 | 7.0374791 |      Inf |
+| cellline_NE  | 0.0148729 | 0.0440202 | 0.3128852 | 0.0743201 | 3.2254871 |      Inf |
+| cellline_AA  |       Inf |       Inf |       Inf |       Inf | 0.5021609 |      Inf |
+| cellline_EA  |       Inf |       Inf | 0.0822193 |       Inf |       Inf |      Inf |
+| cellline_IB  | 0.0123047 | 0.0022194 | 0.0245517 | 0.4185500 | 6.2151874 |      Inf |
+| cellline_MC  | 0.0640923 | 0.0144171 | 0.0244059 | 0.0223315 | 3.3809181 |      Inf |
 
 The **plot_boxplot_metric_sa_by_CLs** and
 **plot_boxplot_metric_sa_by_drugs** functions are dedicated to
@@ -361,8 +362,11 @@ plot_boxplot_metric_sa_by_grp(dt_metrics_sa_capped,
 
 #### Co-dilution Data
 
-The **pheatmap_with_anno_cd** function is dedicated to co-dilution
-experiments to generate a heatmap.
+The **pheatmap_with_anno_cd** function generates a heatmap of the
+co-dilution or co-treatment fits of a combination experiment, with one
+column per drug pair and dose series. `series_col` names the column that
+tells the series apart: `ratio` for co-dilution fits and `cotrt_value`
+for co-treatment fits.
 
 Additionally, rows are annotated by `Tissue` and columns - by `drug MOA`
 and `drug MOA 2`. Users can also use their own annotations.
@@ -374,11 +378,12 @@ a matrix and annotation vectors.
 annotation_manual_col <-
   unique(dt_metrics_cd[, c("CellLineName", "Tissue"), with = FALSE])
 annotation_manual_row <-
-  unique(dt_metrics_cd[, c("DrugName", "DrugName_2", "Concentration_2",
+  unique(dt_metrics_cd[, c("DrugName", "DrugName_2", "ratio",
                            "drug_moa", "drug_moa_2"), with = FALSE])
 
 output <- pheatmap_with_anno_cd(
   dt_metrics = dt_metrics_cd,
+  series_col = "ratio",
   annotation_row = annotation_manual_row,
   annotation_col = annotation_manual_col)
 hm <- output[["heatmap"]]
@@ -392,10 +397,10 @@ patchwork::wrap_elements(hm[["gtable"]])
 knitr::kable(output[["data"]][["matrix"]], escape = FALSE)
 ```
 
-| CellLineName | drug_002 x drug_001\_\_5e-04 | drug_002 x drug_001\_\_0.00158113883008419 | drug_002 x drug_001\_\_0.005 | drug_002 x drug_001\_\_0.0158113883008419 | drug_002 x drug_001\_\_0.05 | drug_002 x drug_001\_\_0.158113883008419 | drug_002 x drug_001\_\_0.5 | drug_002 x drug_001\_\_1.58113883008419 | drug_002 x drug_001\_\_5 | drug_003 x drug_001\_\_5e-04 | drug_003 x drug_001\_\_0.00158113883008419 | drug_003 x drug_001\_\_0.005 | drug_003 x drug_001\_\_0.0158113883008419 | drug_003 x drug_001\_\_0.05 | drug_003 x drug_001\_\_0.158113883008419 | drug_003 x drug_001\_\_0.5 | drug_003 x drug_001\_\_1.58113883008419 | drug_003 x drug_001\_\_5 | drug_004 x drug_001\_\_5e-04 | drug_004 x drug_001\_\_0.00158113883008419 | drug_004 x drug_001\_\_0.005 | drug_004 x drug_001\_\_0.0158113883008419 | drug_004 x drug_001\_\_0.05 | drug_004 x drug_001\_\_0.158113883008419 | drug_004 x drug_001\_\_0.5 | drug_004 x drug_001\_\_1.58113883008419 | drug_004 x drug_001\_\_5 |
-|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| cellline_AA | Inf | Inf | Inf | -Inf | -Inf | -Inf | -Inf | -Inf | -Inf | Inf | Inf | Inf | Inf | Inf | Inf | Inf | Inf | Inf | Inf | Inf | Inf | Inf | Inf | -Inf | -Inf | -Inf | -Inf |
-| cellline_BA | Inf | Inf | -Inf | -Inf | -Inf | -Inf | -Inf | -Inf | -Inf | Inf | Inf | Inf | -Inf | -Inf | -Inf | -Inf | -Inf | -Inf | Inf | Inf | Inf | Inf | Inf | Inf | Inf | Inf | Inf |
+| CellLineName | drug_002 x drug_001\_\_1 | drug_003 x drug_001\_\_1 | drug_004 x drug_001\_\_1 |
+|:---|---:|---:|---:|
+| cellline_AA | 0.0233541 | Inf | 0.1048491 |
+| cellline_BA | 0.0099731 | 0.0101126 | Inf |
 
 #### Combination Data
 
@@ -432,14 +437,14 @@ knitr::kable(output[["data"]][["matrix"]], escape = FALSE)
 
 | CellLineName | drug_001 x drug_021 | drug_002 x drug_021 | drug_001 x drug_026 | drug_002 x drug_026 | drug_001 x drug_031 | drug_002 x drug_031 | drug_011 x drug_021 | drug_011 x drug_026 | drug_011 x drug_031 |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| cellline_BC | 0.1629549 | 0.2391309 | 0.1122795 | 0.1927869 | 0.0025359 | 0.0354149 | 0.2806001 | 0.1828185 | 0.0028511 |
-| cellline_FD | 0.3059811 | 0.3311522 | 0.1721155 | 0.2516077 | 0.0102907 | 0.0189999 | 0.4109794 | 0.1992869 | 0.0033507 |
-| cellline_JE | 0.4327245 | 0.4883602 | 0.0173143 | 0.0254197 | 0.0122437 | 0.0070186 | 0.5083482 | 0.0276829 | 0.0146787 |
-| cellline_NE | 0.1686271 | 0.2890648 | 0.0139545 | 0.0066086 | 0.0003437 | 0.0068894 | 0.5039150 | 0.0099750 | -0.0019300 |
-| cellline_AA | 0.0544359 | 0.0572054 | 0.2606452 | 0.2771821 | 0.0590341 | 0.0238157 | 0.0543908 | 0.2561507 | 0.0637375 |
-| cellline_EA | 0.2252188 | 0.1987985 | 0.0559293 | 0.0636863 | 0.0035630 | -0.0024679 | 0.1682231 | 0.0188223 | 0.0010016 |
-| cellline_IB | 0.1888042 | 0.0944507 | 0.0389184 | 0.0903937 | 0.0284340 | 0.0943719 | 0.2691584 | 0.0588697 | 0.0684896 |
-| cellline_MC | 0.3994902 | 0.2490723 | 0.0197438 | 0.0562492 | -0.0021442 | 0.0072802 | 0.3064514 | 0.0658768 | 0.0126291 |
+| cellline_BC | 0.3250825 | 0.2206788 | 0.2805269 | 0.2230141 | 0.0712963 | 0.0718352 | 0.3324640 | 0.2846672 | 0.0807799 |
+| cellline_FD | 0.4460584 | 0.4086726 | 0.3141642 | 0.2754219 | 0.0988821 | 0.0997705 | 0.4833633 | 0.2759106 | 0.0946595 |
+| cellline_JE | 0.3152118 | 0.3124035 | 0.2112115 | 0.2446640 | 0.0417085 | 0.0482772 | 0.3028960 | 0.2193810 | 0.0557668 |
+| cellline_NE | 0.3889737 | 0.4451804 | 0.1986586 | 0.3119358 | 0.1596466 | 0.1976345 | 0.3697613 | 0.3388196 | 0.2194401 |
+| cellline_AA | 0.2102779 | 0.1753404 | 0.2996865 | 0.1438098 | 0.0234375 | 0.0258629 | 0.1945705 | 0.3030038 | 0.0216178 |
+| cellline_EA | 0.1000733 | 0.1757906 | 0.0978703 | 0.1732797 | 0.1008047 | 0.0974756 | 0.2186425 | 0.1465606 | 0.0719322 |
+| cellline_IB | 0.3657049 | 0.2617234 | 0.1574302 | 0.1227185 | 0.0733223 | 0.1109062 | 0.4566153 | 0.2021029 | 0.0978915 |
+| cellline_MC | 0.3842414 | 0.4701004 | 0.2206006 | 0.3143795 | 0.1331422 | 0.1794262 | 0.4557050 | 0.3174119 | 0.1719641 |
 
 The **plot_boxplot_metric_sa_by_CLs** and
 **plot_boxplot_metric_sa_by_drugs** functions are dedicated to
@@ -1073,7 +1078,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] gDRutils_1.13.13 gDRplots_1.1.5   BiocStyle_2.40.0
+#> [1] gDRutils_1.13.14 gDRplots_1.1.6   BiocStyle_2.40.0
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                
