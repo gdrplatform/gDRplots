@@ -116,19 +116,19 @@ for (species in unique(iris$Species)) {
 
 prep_plot_chunk(nested_plotlist, "iris_nested", tabset_options = c("tabset", "unnumbered"))
 #> [[1]]
-#> [1] "### setosa {.tabset .unnumbered}\n\n"                                                         
-#> [2] "#### Sepal\n\n```{r iris_nested_setosa_01, echo = FALSE}\nnested_plotlist[[1]][[1]] \n```\n\n"
-#> [3] "#### Petal\n\n```{r iris_nested_setosa_02, echo = FALSE}\nnested_plotlist[[1]][[2]] \n```\n\n"
+#> [1] "### setosa {.tabset .unnumbered}\n\n"                                                     
+#> [2] "#### Sepal\n\n```{r iris_nested_01_01, echo = FALSE}\nnested_plotlist[[1]][[1]] \n```\n\n"
+#> [3] "#### Petal\n\n```{r iris_nested_01_02, echo = FALSE}\nnested_plotlist[[1]][[2]] \n```\n\n"
 #> 
 #> [[2]]
-#> [1] "### versicolor {.tabset .unnumbered}\n\n"                                                         
-#> [2] "#### Sepal\n\n```{r iris_nested_versicolor_01, echo = FALSE}\nnested_plotlist[[2]][[1]] \n```\n\n"
-#> [3] "#### Petal\n\n```{r iris_nested_versicolor_02, echo = FALSE}\nnested_plotlist[[2]][[2]] \n```\n\n"
+#> [1] "### versicolor {.tabset .unnumbered}\n\n"                                                 
+#> [2] "#### Sepal\n\n```{r iris_nested_02_01, echo = FALSE}\nnested_plotlist[[2]][[1]] \n```\n\n"
+#> [3] "#### Petal\n\n```{r iris_nested_02_02, echo = FALSE}\nnested_plotlist[[2]][[2]] \n```\n\n"
 #> 
 #> [[3]]
-#> [1] "### virginica {.tabset .unnumbered}\n\n"                                                         
-#> [2] "#### Sepal\n\n```{r iris_nested_virginica_01, echo = FALSE}\nnested_plotlist[[3]][[1]] \n```\n\n"
-#> [3] "#### Petal\n\n```{r iris_nested_virginica_02, echo = FALSE}\nnested_plotlist[[3]][[2]] \n```\n\n"
+#> [1] "### virginica {.tabset .unnumbered}\n\n"                                                  
+#> [2] "#### Sepal\n\n```{r iris_nested_03_01, echo = FALSE}\nnested_plotlist[[3]][[1]] \n```\n\n"
+#> [3] "#### Petal\n\n```{r iris_nested_03_02, echo = FALSE}\nnested_plotlist[[3]][[2]] \n```\n\n"
 #> 
 # }
 ```

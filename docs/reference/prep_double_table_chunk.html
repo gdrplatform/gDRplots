@@ -11,7 +11,7 @@ The inner header level (for metrics) is automatically set to one level greater t
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -109,14 +109,14 @@ Column names can be preceded by "-" to indicate descending order.</p></dd>
 <span class="r-in"><span><span class="fu">prep_double_table_chunk</span><span class="op">(</span><span class="va">nested_tables</span>, <span class="st">"nested_tables"</span>, header_level <span class="op">=</span> <span class="fl">2</span>,</span></span>
 <span class="r-in"><span>  tabset_options <span class="op">=</span> <span class="st">"tabset"</span>, sorting_opts <span class="op">=</span> <span class="va">sorting_options</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "## CellLine1 {.tabset}\n\n"                                                                                                                                                                                                                                                                                                                                         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "### MetricA\n\n```{r nested_tables_CellLine1_MetricA, echo = FALSE}\nDT::formatRound(generate_datatable(nested_tables[[\"CellLine1\"]][[\"MetricA\"]], options = list(scrollX = TRUE, dom = \"t\", order = list(list(2L, \"asc\"), list(4L, \"desc\")))), columns = names(Filter(is.numeric, nested_tables[[\"CellLine1\"]][[\"MetricA\"]])), digits = 5) \n```\n\n"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "### MetricB\n\n```{r nested_tables_CellLine1_MetricB, echo = FALSE}\nDT::formatRound(generate_datatable(nested_tables[[\"CellLine1\"]][[\"MetricB\"]], options = list(scrollX = TRUE, dom = \"t\", order = list(list(2L, \"asc\"), list(4L, \"desc\")))), columns = names(Filter(is.numeric, nested_tables[[\"CellLine1\"]][[\"MetricB\"]])), digits = 5) \n```\n\n"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "## CellLine1 {.tabset}\n\n"                                                                                                                                                                                                                                                                               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "### MetricA\n\n```{r nested_tables_1_1, echo = FALSE}\nDT::formatRound(generate_datatable(nested_tables[[1]][[1]], options = list(scrollX = TRUE, dom = \"t\", order = list(list(2L, \"asc\"), list(4L, \"desc\")))), columns = names(Filter(is.numeric, nested_tables[[1]][[1]])), digits = 5) \n```\n\n"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "### MetricB\n\n```{r nested_tables_1_2, echo = FALSE}\nDT::formatRound(generate_datatable(nested_tables[[1]][[2]], options = list(scrollX = TRUE, dom = \"t\", order = list(list(2L, \"asc\"), list(4L, \"desc\")))), columns = names(Filter(is.numeric, nested_tables[[1]][[2]])), digits = 5) \n```\n\n"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[2]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "## CellLine2 {.tabset}\n\n"                                                                                                                                                                                                                                                                                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "### MetricC\n\n```{r nested_tables_CellLine2_MetricC, echo = FALSE}\nDT::formatRound(generate_datatable(nested_tables[[\"CellLine2\"]][[\"MetricC\"]], options = list(scrollX = TRUE, dom = \"t\")), columns = names(Filter(is.numeric, nested_tables[[\"CellLine2\"]][[\"MetricC\"]])), digits = 5) \n```\n\n"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "### MetricD\n\n```{r nested_tables_CellLine2_MetricD, echo = FALSE}\nDT::formatRound(generate_datatable(nested_tables[[\"CellLine2\"]][[\"MetricD\"]], options = list(scrollX = TRUE, dom = \"t\")), columns = names(Filter(is.numeric, nested_tables[[\"CellLine2\"]][[\"MetricD\"]])), digits = 5) \n```\n\n"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "## CellLine2 {.tabset}\n\n"                                                                                                                                                                                                                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "### MetricC\n\n```{r nested_tables_2_1, echo = FALSE}\nDT::formatRound(generate_datatable(nested_tables[[2]][[1]], options = list(scrollX = TRUE, dom = \"t\")), columns = names(Filter(is.numeric, nested_tables[[2]][[1]])), digits = 5) \n```\n\n"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "### MetricD\n\n```{r nested_tables_2_2, echo = FALSE}\nDT::formatRound(generate_datatable(nested_tables[[2]][[2]], options = list(scrollX = TRUE, dom = \"t\")), columns = names(Filter(is.numeric, nested_tables[[2]][[2]])), digits = 5) \n```\n\n"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

@@ -29,6 +29,9 @@
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-describe_plates_without_barcode.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-describe_provenance_step.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-describe_settings.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-encode_html_entities.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-escape_html_attr.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-escape_md_text.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-fill_pheatmap_annotation.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-format_dose_list.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_codilution_series.html</loc></url>

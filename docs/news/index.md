@@ -1,5 +1,16 @@
 # Changelog
 
+## gDRplots 1.1.7 - 2026-12-09
+
+- fix report helpers running drug and cell-line names as R code; drop
+  [`knitr::knit_expand()`](https://rdrr.io/pkg/knitr/man/knit_expand.html)
+  from the chunk builders
+- use indices for chunk labels and plot references, and HTML entities
+  for names in headers and paths in links
+- fix `out.width` of saved plots in
+  [`prep_plot_chunk()`](https://gdrplatform.github.io/gDRplots/reference/prep_plot_chunk.md)
+  (`100%` instead of `100%%`)
+
 ## gDRplots 1.1.6 - 2026-12-09
 
 - update the examples, vignette and tests for the co-dilution data of

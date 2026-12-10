@@ -1078,7 +1078,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] gDRutils_1.13.14 gDRplots_1.1.6   BiocStyle_2.40.0
+#> [1] gDRutils_1.13.15 gDRplots_1.1.7   BiocStyle_2.40.0
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                
@@ -1089,7 +1089,7 @@ sessionInfo()
 #>  [11] pkgconfig_2.0.3             fastmap_1.2.0              
 #>  [13] backports_1.5.1             XVector_0.52.0             
 #>  [15] labeling_0.4.3              rmarkdown_2.32             
-#>  [17] preprocessCore_1.74.0       ragg_1.5.2                 
+#>  [17] preprocessCore_1.74.0       ragg_1.6.0                 
 #>  [19] purrr_1.2.2                 xfun_0.63                  
 #>  [21] MultiAssayExperiment_1.38.0 cachem_1.1.0               
 #>  [23] jsonlite_2.0.0              DelayedArray_0.38.2        
