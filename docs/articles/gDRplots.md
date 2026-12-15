@@ -1078,14 +1078,14 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] gDRutils_1.13.15 gDRplots_1.1.7   BiocStyle_2.40.0
+#> [1] gDRutils_1.13.31 gDRplots_1.1.9   BiocStyle_2.40.0
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                
 #>   [3] magrittr_2.0.5              otel_0.3.0                 
-#>   [5] matrixStats_1.5.0           compiler_4.6.2             
-#>   [7] mgcv_1.9-4                  systemfonts_1.3.5          
-#>   [9] vctrs_0.7.3                 stringr_1.6.0              
+#>   [5] matrixStats_1.6.0           compiler_4.6.2             
+#>   [7] mgcv_1.9-4                  systemfonts_1.3.6          
+#>   [9] vctrs_0.7.4                 stringr_1.6.0              
 #>  [11] pkgconfig_2.0.3             fastmap_1.2.0              
 #>  [13] backports_1.5.1             XVector_0.52.0             
 #>  [15] labeling_0.4.3              rmarkdown_2.32             

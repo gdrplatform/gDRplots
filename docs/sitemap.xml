@@ -55,6 +55,7 @@
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_tile_size.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-lin_associations.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-order_assoc_result.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-plot_var_stat_qc.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-prep_dt_OmicsArmLevelCNA.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-prep_dt_OmicsSomaticMutationsMatrix.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-resolve_group_colors.html</loc></url>
@@ -63,6 +64,7 @@
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-table_to_ggplot.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-theme_bw.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-trim_labels.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-warn_no_fit_source.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/escape_special_characters.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/estimate_plot_size.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/fill_ann_color_map.html</loc></url>

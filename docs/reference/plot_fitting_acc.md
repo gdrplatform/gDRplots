@@ -6,7 +6,12 @@ data
 ## Usage
 
 ``` r
-plot_fitting_acc(dt_assay, cl_name, normalization_type = "GR")
+plot_fitting_acc(
+  dt_assay,
+  cl_name,
+  normalization_type = "GR",
+  fit_source = "gDR"
+)
 ```
 
 ## Arguments
@@ -25,6 +30,10 @@ plot_fitting_acc(dt_assay, cl_name, normalization_type = "GR")
 
   string with normalization_types to be selected one of: "GR"
   ("GRvalue") or "RV" ("RelativeViability")
+
+- fit_source:
+
+  string source name for metrics
 
 ## Value
 

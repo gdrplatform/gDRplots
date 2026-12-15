@@ -11,7 +11,8 @@ plot_var_stat_qc(
   cl_name,
   metric = "r2",
   normalization_type = "GR",
-  with_table = FALSE
+  with_table = FALSE,
+  fit_source = "gDR"
 )
 ```
 
@@ -40,6 +41,10 @@ plot_var_stat_qc(
 
   logical whether table with metric values should be shown next to the
   plot
+
+- fit_source:
+
+  string source name for metrics
 
 ## Value
 

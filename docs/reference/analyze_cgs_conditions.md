@@ -16,7 +16,8 @@ analyze_cgs_conditions(
   condition1,
   condition2,
   metrics = "x_mean",
-  normalization_type = "RV"
+  normalization_type = "RV",
+  fit_source = "gDR"
 )
 ```
 
@@ -42,6 +43,11 @@ analyze_cgs_conditions(
 - normalization_type:
 
   A string, "RV" or "GR".
+
+- fit_source:
+
+  A string with the source of the fits to compare; a table without a
+  `fit_source` column is used as it is.
 
 ## Value
 
