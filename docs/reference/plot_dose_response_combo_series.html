@@ -21,7 +21,7 @@ plot_dose_response_combo."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -169,6 +169,16 @@ an error that asks for a conversion (<code><a href="https://gdrplatform.github.i
 not converted. A table without the unit columns is plotted as micromolar, with one warning per R
 session; see <code><a href="plot_dose_response_sa.html">plot_dose_response_sa</a></code>. The unit is assumed in the same way when only
 one of <code>dt_metrics</code> and <code>dt_average</code> has the unit columns.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="errors">Errors<a class="anchor" aria-label="anchor" href="#errors"></a></h2>
+
+
+<p>A co-dilution pair whose concentrations are in more than one unit, as when its drugs have
+different units, is an error of class <code>gDRplots_mixed_units</code> (also of classes <code>error</code>
+and <code>condition</code>), with a message that asks for a conversion
+(<code><a href="https://gdrplatform.github.io/gDRutils/reference/concentration_units.html" class="external-link">gDRutils::convert_concentration()</a></code>). A caller can handle this case with
+<code>tryCatch(..., gDRplots_mixed_units = function(e) ...)</code>; any other error is not of this class.</p>
     </div>
 
     <div class="section level2">

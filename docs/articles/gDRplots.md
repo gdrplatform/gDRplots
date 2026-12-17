@@ -1094,7 +1094,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] gDRutils_1.13.35 gDRplots_1.1.10  BiocStyle_2.40.0
+#> [1] gDRutils_1.13.35 gDRplots_1.1.11  BiocStyle_2.40.0
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                

@@ -89,6 +89,16 @@ so both are made with `include_units = TRUE`. A unit with the source
 given when the table is made. The unit is written with the micro sign by
 [`gDRutils::format_unit()`](https://gdrplatform.github.io/gDRutils/reference/concentration_units.html).
 
+## Errors
+
+A curve with more than one unit is an error of class
+`gDRplots_mixed_units` (also of classes `error` and `condition`), with a
+message that asks for a conversion
+([`gDRutils::convert_concentration()`](https://gdrplatform.github.io/gDRutils/reference/concentration_units.html)).
+A caller can handle this case with
+`tryCatch(..., gDRplots_mixed_units = function(e) ...)`; any other error
+is not of this class.
+
 ## Examples
 
 ``` r

@@ -23,7 +23,8 @@ prep_nested_plot_chunk(
   named list with generated plots to be shown in tabs; list of plots in
   nested hierarchy, where last 4th level is plot and 3rd level is
   `normalization_type` described by one of: "GR" ("GR Value") or "RV"
-  ("Relative Viability")
+  ("Relative Viability"), or by another id of a normalization type,
+  which is its own header
 
 - chunk_name:
 
@@ -64,6 +65,15 @@ prep_nested_plot_chunk(
 
 list of character vectors - input for
 [`knitr::knit`](https://rdrr.io/pkg/knitr/man/knit.html)
+
+## Details
+
+The header of a `normalization_type` (the third level of `plt_list`) is
+the label that `experiment_type` declares for it, or the id of the
+normalization type, as it is named in `plt_list`, if the experiment type
+declares none. Without a declared label, the ids "RV" and "GR" have the
+headers "Relative Viability" and "GR Value", and any other id is its own
+header.
 
 ## See also
 

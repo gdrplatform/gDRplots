@@ -34,3 +34,8 @@ The concentrations of a drug on one axis have one unit.
 ## Value
 
 list with the strings `x` and `y`, the labels of the axes
+
+## Errors
+
+The concentrations of a drug in more than one unit are an error of class
+`gDRplots_mixed_units`, raised by `.get_axis_units`.

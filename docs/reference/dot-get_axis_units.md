@@ -71,6 +71,15 @@ with one warning of class `gDRplots_units_assumed` (also of class
 `gDR_units_assumed`) per R session. When nothing is drawn, the unit is
 the default unit.
 
+## Errors
+
+A group with more than one unit is an error of class
+`gDRplots_mixed_units` (also of classes `error` and `condition`). The
+plot functions of the package that draw concentrations pass it on, so
+that a caller can handle this case with
+`tryCatch(..., gDRplots_mixed_units = function(e) ...)` and let any
+other error stop.
+
 ## Examples
 
 ``` r

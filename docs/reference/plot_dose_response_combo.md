@@ -81,6 +81,12 @@ A table without the unit columns is plotted as micromolar, with one
 warning per R session; see
 [`plot_dose_response_sa`](https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_sa.md).
 
+## Errors
+
+The concentrations of a drug on one axis with more than one unit are an
+error of class `gDRplots_mixed_units`; see
+[`plot_dose_response_sa`](https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_sa.md).
+
 ## Examples
 
 ``` r

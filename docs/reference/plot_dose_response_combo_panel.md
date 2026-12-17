@@ -68,6 +68,12 @@ unit columns of `dt_average` as for
 Where the drugs differ in unit, the label lists the units once each,
 since each curve keeps its own concentrations.
 
+## Errors
+
+The concentrations of a drug on one axis with more than one unit are an
+error of class `gDRplots_mixed_units`; see
+[`plot_dose_response_sa`](https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_sa.md).
+
 ## Examples
 
 ``` r

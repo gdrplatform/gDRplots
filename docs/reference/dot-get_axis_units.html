@@ -19,7 +19,7 @@ gDRutils::get_drug_units gives when the table is made."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -105,6 +105,15 @@ concentrations.</p>
 (<code><a href="https://gdrplatform.github.io/gDRutils/reference/concentration_units.html" class="external-link">gDRutils::get_default_concentration_unit</a></code>),
 with one warning of class <code>gDRplots_units_assumed</code> (also of class <code>gDR_units_assumed</code>)
 per R session. When nothing is drawn, the unit is the default unit.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="errors">Errors<a class="anchor" aria-label="anchor" href="#errors"></a></h2>
+
+
+<p>A group with more than one unit is an error of class <code>gDRplots_mixed_units</code> (also of
+classes <code>error</code> and <code>condition</code>). The plot functions of the package that draw
+concentrations pass it on, so that a caller can handle this case with
+<code>tryCatch(..., gDRplots_mixed_units = function(e) ...)</code> and let any other error stop.</p>
     </div>
 
     <div class="section level2">

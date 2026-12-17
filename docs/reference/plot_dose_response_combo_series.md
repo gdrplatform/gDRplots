@@ -138,6 +138,17 @@ plotted as micromolar, with one warning per R session; see
 The unit is assumed in the same way when only one of `dt_metrics` and
 `dt_average` has the unit columns.
 
+## Errors
+
+A co-dilution pair whose concentrations are in more than one unit, as
+when its drugs have different units, is an error of class
+`gDRplots_mixed_units` (also of classes `error` and `condition`), with a
+message that asks for a conversion
+([`gDRutils::convert_concentration()`](https://gdrplatform.github.io/gDRutils/reference/concentration_units.html)).
+A caller can handle this case with
+`tryCatch(..., gDRplots_mixed_units = function(e) ...)`; any other error
+is not of this class.
+
 ## Examples
 
 ``` r

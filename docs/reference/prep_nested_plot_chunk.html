@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,7 +57,8 @@
 <dl><dt id="arg-plt-list">plt_list<a class="anchor" aria-label="anchor" href="#arg-plt-list"></a></dt>
 <dd><p>named list with generated plots to be shown in tabs; list of plots in nested
 hierarchy, where last 4th level is plot and 3rd level is <code>normalization_type</code> described by
-one of: "GR" ("GR Value") or "RV" ("Relative Viability")</p></dd>
+one of: "GR" ("GR Value") or "RV" ("Relative Viability"), or by another id of a normalization
+type, which is its own header</p></dd>
 
 
 <dt id="arg-chunk-name">chunk_name<a class="anchor" aria-label="anchor" href="#arg-chunk-name"></a></dt>
@@ -92,6 +93,13 @@ same headers as without the type.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>list of character vectors - input for <code><a href="https://rdrr.io/pkg/knitr/man/knit.html" class="external-link">knitr::knit</a></code></p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>The header of a <code>normalization_type</code> (the third level of <code>plt_list</code>) is the label that
+<code>experiment_type</code> declares for it, or the id of the normalization type, as it is named in
+<code>plt_list</code>, if the experiment type declares none. Without a declared label, the ids "RV" and
+"GR" have the headers "Relative Viability" and "GR Value", and any other id is its own header.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
