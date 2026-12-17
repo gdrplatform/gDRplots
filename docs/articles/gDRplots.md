@@ -26,8 +26,20 @@ All plot functions require as an input `data.table` representation of
 the data in selected assay with added information from `colData` created
 based on the gDR data model (MultiAssayExperiment). such format is
 provided by the
-[`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html)
+[`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html)
 function.
+
+The plot functions that label the concentration axes (the dose-response
+curves and the combination heatmaps) read the unit of each drug from the
+unit columns of the table.
+[`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html)
+adds the columns with `include_units = TRUE`, from the units that are
+stored with the object
+([`gDRutils::set_drug_units()`](https://gdrplatform.github.io/gDRutils/reference/drug_units.html)).
+A table without the unit columns is plotted as micromolar, with one
+warning per R session. The synthetic objects below have no stored unit,
+so the tables that feed these plots are made with
+`include_units = TRUE`, and the unit is assumed to be micromolar.
 
 More details about the gDR data model user can find in the
 [gDRcore](https://www.bioconductor.org/packages/release/bioc/html/gDRcore.html)
@@ -72,12 +84,14 @@ dt_metrics_sa <-
   convert_se_assay_to_dt(se = se_sa,
                          assay_name = "Metrics",
                          unify_metadata = TRUE,
-                         merge_additional_variables = TRUE)
+                         merge_additional_variables = TRUE,
+                         include_units = TRUE)
 dt_average_sa <-
   convert_se_assay_to_dt(se = se_sa,
                          assay_name = "Averaged",
                          unify_metadata = TRUE,
-                         merge_additional_variables = TRUE)
+                         merge_additional_variables = TRUE,
+                         include_units = TRUE)
 dt_metrics_sa_capped <-
   cap_assay_infinities(conc_assay_dt = dt_average_sa,
                        assay_dt = dt_metrics_sa,
@@ -132,7 +146,8 @@ dt_average_combo <-
   convert_se_assay_to_dt(se = se_combo,
                          assay_name = "Averaged",
                          unify_metadata = TRUE,
-                         merge_additional_variables = TRUE)
+                         merge_additional_variables = TRUE,
+                         include_units = TRUE)
 dt_scores <-
   convert_se_assay_to_dt(se = se_combo,
                          assay_name = "scores",
@@ -142,7 +157,8 @@ dt_excess <-
   convert_se_assay_to_dt(se = se_combo,
                          assay_name = "excess",
                          unify_metadata = TRUE,
-                         merge_additional_variables = TRUE)
+                         merge_additional_variables = TRUE,
+                         include_units = TRUE)
 dt_isobolograms <-
   convert_se_assay_to_dt(se = se_combo,
                          assay_name = "isobolograms",
@@ -1078,7 +1094,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] gDRutils_1.13.31 gDRplots_1.1.9   BiocStyle_2.40.0
+#> [1] gDRutils_1.13.35 gDRplots_1.1.10  BiocStyle_2.40.0
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                
@@ -1090,7 +1106,7 @@ sessionInfo()
 #>  [13] backports_1.5.1             XVector_0.52.0             
 #>  [15] labeling_0.4.3              rmarkdown_2.32             
 #>  [17] preprocessCore_1.74.0       ragg_1.6.0                 
-#>  [19] purrr_1.2.2                 xfun_0.63                  
+#>  [19] purrr_1.3.0                 xfun_0.63                  
 #>  [21] MultiAssayExperiment_1.38.0 cachem_1.1.0               
 #>  [23] jsonlite_2.0.0              DelayedArray_0.38.2        
 #>  [25] irlba_2.4.1                 parallel_4.6.2             
@@ -1113,7 +1129,7 @@ sessionInfo()
 #>  [59] withr_3.0.3                 BumpyMatrix_1.20.0         
 #>  [61] S7_1.0.1                    evaluate_1.0.5             
 #>  [63] foreign_0.8-92              desc_1.4.3                 
-#>  [65] survival_3.8-12             RcppParallel_6.2.1         
+#>  [65] survival_3.8-12             RcppParallel_6.2.2         
 #>  [67] pillar_1.11.1               BiocManager_1.30.27        
 #>  [69] MatrixGenerics_1.24.0       DT_0.34.0                  
 #>  [71] checkmate_2.3.4             foreach_1.5.2              

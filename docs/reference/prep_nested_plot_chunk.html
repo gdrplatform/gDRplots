@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.10</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,7 +45,8 @@
 <span>  <span class="va">chunk_name</span>,</span>
 <span>  link_list <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  dwn_list <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  header_level <span class="op">=</span> <span class="fl">2</span></span>
+<span>  header_level <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  experiment_type <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -56,7 +57,7 @@
 <dl><dt id="arg-plt-list">plt_list<a class="anchor" aria-label="anchor" href="#arg-plt-list"></a></dt>
 <dd><p>named list with generated plots to be shown in tabs; list of plots in nested
 hierarchy, where last 4th level is plot and 3rd level is <code>normalization_type</code> described by
-one of: "GR" ("GR Value") or "RV" ("Relative Viability")#'</p></dd>
+one of: "GR" ("GR Value") or "RV" ("Relative Viability")</p></dd>
 
 
 <dt id="arg-chunk-name">chunk_name<a class="anchor" aria-label="anchor" href="#arg-chunk-name"></a></dt>
@@ -76,6 +77,17 @@ which when clocked, will be downloaded. It must have the same structure as <code
 <dt id="arg-header-level">header_level<a class="anchor" aria-label="anchor" href="#arg-header-level"></a></dt>
 <dd><p>An integer specifying the markdown header level to use (e.g., 1 for `#`, 2 for `##`, etc.).</p></dd>
 
+
+<dt id="arg-experiment-type">experiment_type<a class="anchor" aria-label="anchor" href="#arg-experiment-type"></a></dt>
+<dd><p>string with the name or the key of an experiment type registered in gDRutils
+(for example <code>"single-agent"</code> or <code>"sa"</code>; <code><a href="https://gdrplatform.github.io/gDRutils/reference/get_supported_experiments.html" class="external-link">gDRutils::get_supported_experiments()</a></code>
+lists the built-in types); the headers of the third level then show the label that the type
+declares for each <code>normalization_type</code>
+(<code><a href="https://gdrplatform.github.io/gDRutils/reference/get_experiment_type.html" class="external-link">gDRutils::get_experiment_type</a></code>). <code>NULL</code> (default)
+keeps the headers "Relative Viability" and "GR Value". A header that the type does not declare has
+the same text as without the type, and a type that is not registered gives a warning and the
+same headers as without the type.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -93,9 +105,9 @@ which when clocked, will be downloaded. It must have the same structure as <code
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
-<span class="r-in"><span><span class="va">mae</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"small"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="va">mae</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"sa"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
-<span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Metrics"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">mae</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"small"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="va">mae</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"sa"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Metrics"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># help function</span></span></span>
 <span class="r-in"><span><span class="va">plot_col</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">tab_plt</span>, <span class="va">norm_type</span>, <span class="va">col</span> <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">{</span></span></span>

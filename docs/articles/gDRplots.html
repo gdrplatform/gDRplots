@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.10</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -107,7 +107,17 @@ corresponding vehicle-treated samples.</td>
 representation of the data in selected assay with added information from
 <code>colData</code> created based on the gDR data model
 (MultiAssayExperiment). such format is provided by the
-<code><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">gDRutils::convert_se_assay_to_dt</a></code> function.</p>
+<code><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">gDRutils::convert_se_assay_to_dt</a></code> function.</p>
+<p>The plot functions that label the concentration axes (the
+dose-response curves and the combination heatmaps) read the unit of each
+drug from the unit columns of the table.
+<code><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">gDRutils::convert_se_assay_to_dt</a></code> adds the columns with
+<code>include_units = TRUE</code>, from the units that are stored with
+the object (<code><a href="https://gdrplatform.github.io/gDRutils/reference/drug_units.html" class="external-link">gDRutils::set_drug_units()</a></code>). A table without
+the unit columns is plotted as micromolar, with one warning per R
+session. The synthetic objects below have no stored unit, so the tables
+that feed these plots are made with <code>include_units = TRUE</code>,
+and the unit is assumed to be micromolar.</p>
 <p>More details about the gDR data model user can find in the <a href="https://www.bioconductor.org/packages/release/bioc/html/gDRcore.html" target="_blank" class="external-link">gDRcore</a> package.</p>
 <ol start="2" style="list-style-type: decimal">
 <li>function naming convention</li>
@@ -151,12 +161,14 @@ cell lines.</p>
 <span>  <span class="fu">convert_se_assay_to_dt</span><span class="op">(</span>se <span class="op">=</span> <span class="va">se_sa</span>,</span>
 <span>                         assay_name <span class="op">=</span> <span class="st">"Metrics"</span>,</span>
 <span>                         unify_metadata <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>                         merge_additional_variables <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>                         merge_additional_variables <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                         include_units <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">dt_average_sa</span> <span class="op">&lt;-</span></span>
 <span>  <span class="fu">convert_se_assay_to_dt</span><span class="op">(</span>se <span class="op">=</span> <span class="va">se_sa</span>,</span>
 <span>                         assay_name <span class="op">=</span> <span class="st">"Averaged"</span>,</span>
 <span>                         unify_metadata <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>                         merge_additional_variables <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>                         merge_additional_variables <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                         include_units <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">dt_metrics_sa_capped</span> <span class="op">&lt;-</span></span>
 <span>  <span class="fu">cap_assay_infinities</span><span class="op">(</span>conc_assay_dt <span class="op">=</span> <span class="va">dt_average_sa</span>,</span>
 <span>                       assay_dt <span class="op">=</span> <span class="va">dt_metrics_sa</span>,</span>
@@ -209,7 +221,8 @@ dose ratio per drug pair</li>
 <span>  <span class="fu">convert_se_assay_to_dt</span><span class="op">(</span>se <span class="op">=</span> <span class="va">se_combo</span>,</span>
 <span>                         assay_name <span class="op">=</span> <span class="st">"Averaged"</span>,</span>
 <span>                         unify_metadata <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>                         merge_additional_variables <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>                         merge_additional_variables <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                         include_units <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">dt_scores</span> <span class="op">&lt;-</span></span>
 <span>  <span class="fu">convert_se_assay_to_dt</span><span class="op">(</span>se <span class="op">=</span> <span class="va">se_combo</span>,</span>
 <span>                         assay_name <span class="op">=</span> <span class="st">"scores"</span>,</span>
@@ -219,7 +232,8 @@ dose ratio per drug pair</li>
 <span>  <span class="fu">convert_se_assay_to_dt</span><span class="op">(</span>se <span class="op">=</span> <span class="va">se_combo</span>,</span>
 <span>                         assay_name <span class="op">=</span> <span class="st">"excess"</span>,</span>
 <span>                         unify_metadata <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>                         merge_additional_variables <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>                         merge_additional_variables <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                         include_units <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">dt_isobolograms</span> <span class="op">&lt;-</span></span>
 <span>  <span class="fu">convert_se_assay_to_dt</span><span class="op">(</span>se <span class="op">=</span> <span class="va">se_combo</span>,</span>
 <span>                         assay_name <span class="op">=</span> <span class="st">"isobolograms"</span>,</span>
@@ -1213,7 +1227,7 @@ selected metadata and selected metric using
 <span><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; other attached packages:</span></span>
-<span><span class="co">#&gt; [1] gDRutils_1.13.31 gDRplots_1.1.9   BiocStyle_2.40.0</span></span>
+<span><span class="co">#&gt; [1] gDRutils_1.13.35 gDRplots_1.1.10  BiocStyle_2.40.0</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
 <span><span class="co">#&gt;   [1] gridExtra_2.3.1             rlang_1.3.0                </span></span>
@@ -1225,7 +1239,7 @@ selected metadata and selected metric using
 <span><span class="co">#&gt;  [13] backports_1.5.1             XVector_0.52.0             </span></span>
 <span><span class="co">#&gt;  [15] labeling_0.4.3              rmarkdown_2.32             </span></span>
 <span><span class="co">#&gt;  [17] preprocessCore_1.74.0       ragg_1.6.0                 </span></span>
-<span><span class="co">#&gt;  [19] purrr_1.2.2                 xfun_0.63                  </span></span>
+<span><span class="co">#&gt;  [19] purrr_1.3.0                 xfun_0.63                  </span></span>
 <span><span class="co">#&gt;  [21] MultiAssayExperiment_1.38.0 cachem_1.1.0               </span></span>
 <span><span class="co">#&gt;  [23] jsonlite_2.0.0              DelayedArray_0.38.2        </span></span>
 <span><span class="co">#&gt;  [25] irlba_2.4.1                 parallel_4.6.2             </span></span>
@@ -1248,7 +1262,7 @@ selected metadata and selected metric using
 <span><span class="co">#&gt;  [59] withr_3.0.3                 BumpyMatrix_1.20.0         </span></span>
 <span><span class="co">#&gt;  [61] S7_1.0.1                    evaluate_1.0.5             </span></span>
 <span><span class="co">#&gt;  [63] foreign_0.8-92              desc_1.4.3                 </span></span>
-<span><span class="co">#&gt;  [65] survival_3.8-12             RcppParallel_6.2.1         </span></span>
+<span><span class="co">#&gt;  [65] survival_3.8-12             RcppParallel_6.2.2         </span></span>
 <span><span class="co">#&gt;  [67] pillar_1.11.1               BiocManager_1.30.27        </span></span>
 <span><span class="co">#&gt;  [69] MatrixGenerics_1.24.0       DT_0.34.0                  </span></span>
 <span><span class="co">#&gt;  [71] checkmate_2.3.4             foreach_1.5.2              </span></span>

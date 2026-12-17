@@ -21,10 +21,10 @@ prep_pheatmap_matrix(
 - dt_response:
 
   `data.table` representing data from the `Metrics` assay, outputted by
-  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html)
+  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html)
   and single-agent `SummarizedExperiment` or `data.table` representing
   data from the `scores` assay, outputted by
-  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html)
+  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html)
   and combo `SummarizedExperiment`
 
 - normalization_type:

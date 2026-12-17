@@ -29,7 +29,8 @@ plot_dose_response_combo_series(
   normalization_type = "GR",
   colors_vec = NULL,
   fit_source = "gDR",
-  ncol = 3L
+  ncol = 3L,
+  experiment_type = NULL
 )
 ```
 
@@ -38,14 +39,14 @@ plot_dose_response_combo_series(
 - dt_metrics:
 
   data.table representing data from the `Metrics` assay, outputted by
-  `gDRutils::convert_se_assay_to_dt(se, "Metrics")` and combination
-  `SummarizedExperiment`
+  `gDRutils::convert_se_assay_to_dt(se, "Metrics", include_units = TRUE)`
+  and combination `SummarizedExperiment`
 
 - dt_average:
 
   data.table representing data from the `Averaged` assay, outputted by
-  `gDRutils::convert_se_assay_to_dt(se, "Averaged")` and combination
-  `SummarizedExperiment`
+  `gDRutils::convert_se_assay_to_dt(se, "Averaged", include_units = TRUE)`
+  and combination `SummarizedExperiment`
 
 - drug1_name:
 
@@ -63,7 +64,7 @@ plot_dose_response_combo_series(
 
   string with the layout of the pair, `"codilution"` or `"cotreatment"`
   (see
-  [`gDRutils::get_combo_layout`](https://gdrplatform.github.io/gDRstyle/reference/get_combo_layout.html))
+  [`gDRutils::get_combo_layout`](https://gdrplatform.github.io/gDRutils/reference/get_combo_layout.html))
 
 - ratio:
 
@@ -104,16 +105,48 @@ plot_dose_response_combo_series(
 
   integer number of columns of panels
 
+- experiment_type:
+
+  string with the name or the key of an experiment type registered in
+  gDRutils (for example `"combination"` or `"combo"`), to label the
+  response axis with the label that the type declares for
+  `normalization_type`; see
+  [`plot_dose_response_sa`](https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_sa.md)
+
 ## Value
 
 `patchwork` object with one panel per cell line
+
+## Concentration unit
+
+The units are read from the unit columns of `dt_metrics` and
+`dt_average`
+(`gDRutils::get_unit_columns(c("concentration", "concentration2"))`),
+which
+`gDRutils::convert_se_assay_to_dt(se, assay_name, include_units = TRUE)`
+adds from the units that are stored with `se`. The label of the
+concentration axis has the unit of the drug that is diluted: the diluted
+drug of a co-treatment, and each drug alone of a co-dilution. The title
+of the legend of a co-treatment has the unit of the fixed drug. A
+co-dilution pair is drawn along the sum of both concentrations, which
+needs one unit: a pair whose drugs have different units is an error that
+asks for a conversion
+([`gDRutils::convert_concentration()`](https://gdrplatform.github.io/gDRutils/reference/concentration_units.html)).
+The numbers are not converted. A table without the unit columns is
+plotted as micromolar, with one warning per R session; see
+[`plot_dose_response_sa`](https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_sa.md).
+The unit is assumed in the same way when only one of `dt_metrics` and
+`dt_average` has the unit columns.
 
 ## Examples
 
 ``` r
 se <- gDRutils::get_synthetic_data("combo_2dose_nonoise")[[gDRutils::get_supported_experiments("combo")]]
-dt_metrics <- gDRutils::convert_se_assay_to_dt(se, "Metrics")
-dt_average <- gDRutils::convert_se_assay_to_dt(se, "Averaged")
+rd <- SummarizedExperiment::rowData(se)
+drugs <- unique(c(rd[["Gnumber"]], rd[["Gnumber_2"]]))
+se <- gDRutils::set_drug_units(se, stats::setNames(rep("uM", length(drugs)), drugs))
+dt_metrics <- gDRutils::convert_se_assay_to_dt(se, "Metrics", include_units = TRUE)
+dt_average <- gDRutils::convert_se_assay_to_dt(se, "Averaged", include_units = TRUE)
 plot_dose_response_combo_series(dt_metrics,
                                 dt_average,
                                 drug1_name = "drug_002",
@@ -124,8 +157,11 @@ plot_dose_response_combo_series(dt_metrics,
 
 
 se <- gDRutils::get_synthetic_data("combo_matrix_small")[[gDRutils::get_supported_experiments("combo")]]
-dt_metrics <- gDRutils::convert_se_assay_to_dt(se, "Metrics")
-dt_average <- gDRutils::convert_se_assay_to_dt(se, "Averaged")
+rd <- SummarizedExperiment::rowData(se)
+drugs <- unique(c(rd[["Gnumber"]], rd[["Gnumber_2"]]))
+se <- gDRutils::set_drug_units(se, stats::setNames(rep("uM", length(drugs)), drugs))
+dt_metrics <- gDRutils::convert_se_assay_to_dt(se, "Metrics", include_units = TRUE)
+dt_average <- gDRutils::convert_se_assay_to_dt(se, "Averaged", include_units = TRUE)
 plot_dose_response_combo_series(dt_metrics,
                                 dt_average,
                                 drug1_name = "drug_004",

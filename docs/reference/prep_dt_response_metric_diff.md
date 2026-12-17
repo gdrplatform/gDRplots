@@ -23,7 +23,7 @@ prep_dt_response_metric_diff(
 - dt_metrics:
 
   `data.table` representing data from the `Metrics` assay, outputted by
-  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html)
+  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html)
   and combo `SummarizedExperiment`
 
 - d_name:

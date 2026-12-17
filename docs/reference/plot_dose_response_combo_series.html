@@ -21,7 +21,7 @@ plot_dose_response_combo."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.10</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,7 +72,8 @@ without data for the pair is left out with a warning. The argument names follow
 <span>  normalization_type <span class="op">=</span> <span class="st">"GR"</span>,</span>
 <span>  colors_vec <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  fit_source <span class="op">=</span> <span class="st">"gDR"</span>,</span>
-<span>  ncol <span class="op">=</span> <span class="fl">3L</span></span>
+<span>  ncol <span class="op">=</span> <span class="fl">3L</span>,</span>
+<span>  experiment_type <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -82,13 +83,13 @@ without data for the pair is left out with a warning. The argument names follow
 
 <dl><dt id="arg-dt-metrics">dt_metrics<a class="anchor" aria-label="anchor" href="#arg-dt-metrics"></a></dt>
 <dd><p>data.table representing data from the <code>Metrics</code> assay,
-outputted by <code>gDRutils::convert_se_assay_to_dt(se, "Metrics")</code>
+outputted by <code>gDRutils::convert_se_assay_to_dt(se, "Metrics", include_units = TRUE)</code>
 and combination <code>SummarizedExperiment</code></p></dd>
 
 
 <dt id="arg-dt-average">dt_average<a class="anchor" aria-label="anchor" href="#arg-dt-average"></a></dt>
 <dd><p>data.table representing data from the <code>Averaged</code> assay,
-outputted by <code>gDRutils::convert_se_assay_to_dt(se, "Averaged")</code>
+outputted by <code>gDRutils::convert_se_assay_to_dt(se, "Averaged", include_units = TRUE)</code>
 and combination <code>SummarizedExperiment</code></p></dd>
 
 
@@ -106,7 +107,7 @@ and combination <code>SummarizedExperiment</code></p></dd>
 
 <dt id="arg-layout">layout<a class="anchor" aria-label="anchor" href="#arg-layout"></a></dt>
 <dd><p>string with the layout of the pair, <code>"codilution"</code> or
-<code>"cotreatment"</code> (see <code><a href="https://gdrplatform.github.io/gDRstyle/reference/get_combo_layout.html" class="external-link">gDRutils::get_combo_layout</a></code>)</p></dd>
+<code>"cotreatment"</code> (see <code><a href="https://gdrplatform.github.io/gDRutils/reference/get_combo_layout.html" class="external-link">gDRutils::get_combo_layout</a></code>)</p></dd>
 
 
 <dt id="arg-ratio">ratio<a class="anchor" aria-label="anchor" href="#arg-ratio"></a></dt>
@@ -142,17 +143,42 @@ and the co-treatment curves the palette of the co-treatment curves of
 <dt id="arg-ncol">ncol<a class="anchor" aria-label="anchor" href="#arg-ncol"></a></dt>
 <dd><p>integer number of columns of panels</p></dd>
 
+
+<dt id="arg-experiment-type">experiment_type<a class="anchor" aria-label="anchor" href="#arg-experiment-type"></a></dt>
+<dd><p>string with the name or the key of an experiment type registered in gDRutils
+(for example <code>"combination"</code> or <code>"combo"</code>), to label the response axis with the label that
+the type declares for <code>normalization_type</code>; see <code><a href="plot_dose_response_sa.html">plot_dose_response_sa</a></code></p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p><code>patchwork</code> object with one panel per cell line</p>
     </div>
+    <div class="section level2">
+    <h2 id="concentration-unit">Concentration unit<a class="anchor" aria-label="anchor" href="#concentration-unit"></a></h2>
+
+
+<p>The units are read from the unit columns of <code>dt_metrics</code> and <code>dt_average</code>
+(<code>gDRutils::get_unit_columns(c("concentration", "concentration2"))</code>), which
+<code>gDRutils::convert_se_assay_to_dt(se, assay_name, include_units = TRUE)</code> adds from the units
+that are stored with <code>se</code>. The label of the concentration axis has the unit of the drug that
+is diluted: the diluted drug of a co-treatment, and each drug alone of a co-dilution. The title of
+the legend of a co-treatment has the unit of the fixed drug. A co-dilution pair is drawn along
+the sum of both concentrations, which needs one unit: a pair whose drugs have different units is
+an error that asks for a conversion (<code><a href="https://gdrplatform.github.io/gDRutils/reference/concentration_units.html" class="external-link">gDRutils::convert_concentration()</a></code>). The numbers are
+not converted. A table without the unit columns is plotted as micromolar, with one warning per R
+session; see <code><a href="plot_dose_response_sa.html">plot_dose_response_sa</a></code>. The unit is assumed in the same way when only
+one of <code>dt_metrics</code> and <code>dt_average</code> has the unit columns.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"combo_2dose_nonoise"</span><span class="op">)</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"combo"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
-<span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Metrics"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">dt_average</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Averaged"</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"combo_2dose_nonoise"</span><span class="op">)</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"combo"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">rd</span> <span class="op">&lt;-</span> <span class="fu">SummarizedExperiment</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">rowData</a></span><span class="op">(</span><span class="va">se</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">drugs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">rd</span><span class="op">[[</span><span class="st">"Gnumber"</span><span class="op">]</span><span class="op">]</span>, <span class="va">rd</span><span class="op">[[</span><span class="st">"Gnumber_2"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/drug_units.html" class="external-link">set_drug_units</a></span><span class="op">(</span><span class="va">se</span>, <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"uM"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">drugs</span><span class="op">)</span><span class="op">)</span>, <span class="va">drugs</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Metrics"</span>, include_units <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dt_average</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Averaged"</span>, include_units <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">plot_dose_response_combo_series</span><span class="op">(</span><span class="va">dt_metrics</span>,</span></span>
 <span class="r-in"><span>                                <span class="va">dt_average</span>,</span></span>
 <span class="r-in"><span>                                drug1_name <span class="op">=</span> <span class="st">"drug_002"</span>,</span></span>
@@ -162,9 +188,12 @@ and the co-treatment curves the palette of the co-treatment curves of
 <span class="r-in"><span>                                normalization_type <span class="op">=</span> <span class="st">"RV"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_dose_response_combo_series-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"combo_matrix_small"</span><span class="op">)</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"combo"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
-<span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Metrics"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">dt_average</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Averaged"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"combo_matrix_small"</span><span class="op">)</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"combo"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">rd</span> <span class="op">&lt;-</span> <span class="fu">SummarizedExperiment</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">rowData</a></span><span class="op">(</span><span class="va">se</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">drugs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">rd</span><span class="op">[[</span><span class="st">"Gnumber"</span><span class="op">]</span><span class="op">]</span>, <span class="va">rd</span><span class="op">[[</span><span class="st">"Gnumber_2"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/drug_units.html" class="external-link">set_drug_units</a></span><span class="op">(</span><span class="va">se</span>, <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"uM"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">drugs</span><span class="op">)</span><span class="op">)</span>, <span class="va">drugs</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Metrics"</span>, include_units <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dt_average</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Averaged"</span>, include_units <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">plot_dose_response_combo_series</span><span class="op">(</span><span class="va">dt_metrics</span>,</span></span>
 <span class="r-in"><span>                                <span class="va">dt_average</span>,</span></span>
 <span class="r-in"><span>                                drug1_name <span class="op">=</span> <span class="st">"drug_004"</span>,</span></span>

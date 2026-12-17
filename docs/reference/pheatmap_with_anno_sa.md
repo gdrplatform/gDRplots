@@ -30,14 +30,14 @@ pheatmap_with_anno_sa(
 
   `data.table` representing data from the `"Metrics"` assay, outputted
   by
-  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html)
+  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html)
   and single-agent `SummarizedExperiment`
 
 - dt_metrics_capped:
 
   `data.table` representing data from the `"Metrics"` assay, the same as
   `dt_metrics` but with capped values with
-  [`gDRutils::cap_assay_infinities`](https://gdrplatform.github.io/gDRstyle/reference/cap_assay_infinities.html)
+  [`gDRutils::cap_assay_infinities`](https://gdrplatform.github.io/gDRutils/reference/cap_assay_infinities.html)
 
 - normalization_type:
 

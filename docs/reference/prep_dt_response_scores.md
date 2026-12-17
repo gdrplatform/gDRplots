@@ -20,7 +20,7 @@ prep_dt_response_scores(
 - dt_scores:
 
   `data.table` representing data from the `scores` assay, outputted by
-  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html)
+  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html)
   and combo `SummarizedExperiment`
 
 - d_name:

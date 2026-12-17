@@ -14,7 +14,8 @@ concentration, so each curve starts at the effect of the fixed drug.
   drug1_name,
   drug2_name,
   fixed_drug,
-  id_cols
+  id_cols,
+  fixed_unit = gDRutils::get_default_concentration_unit()
 )
 ```
 
@@ -42,6 +43,11 @@ concentration, so each curve starts at the effect of the fixed drug.
 
   named list with the identifier columns `drug_name`, `drug_name_2`,
   `conc` and `conc_2`
+
+- fixed_unit:
+
+  string with the unit of the fixed drug, for the legend title; the
+  default unit by default
 
 ## Value
 

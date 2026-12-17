@@ -1,5 +1,16 @@
 # Changelog
 
+## gDRplots 1.1.10 - 2026-12-16
+
+- add the unit of each drug, read from the unit columns of the tables,
+  to the axes of the curve and combination plots
+- add `experiment_type` to the curve plots and
+  [`prep_nested_plot_chunk()`](https://gdrplatform.github.io/gDRplots/reference/prep_nested_plot_chunk.md)
+  to take the response label from the registry
+- change the ticks of the concentration axis of
+  [`plot_dose_response_sa()`](https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_sa.md)
+  to cover the decades of the data
+
 ## gDRplots 1.1.9 - 2026-12-14
 
 - fix

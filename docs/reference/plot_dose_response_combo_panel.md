@@ -11,7 +11,8 @@ plot_dose_response_combo_panel(
   cl_name,
   d_names = NULL,
   normalization_type = "GR",
-  colors_vec = NULL
+  colors_vec = NULL,
+  experiment_type = NULL
 )
 ```
 
@@ -20,8 +21,8 @@ plot_dose_response_combo_panel(
 - dt_average:
 
   data.table representing data from the `Averaged` assay, outputted by
-  `gDRutils::convert_se_assay_to_dt(se, "Averaged")` and combo
-  `SummarizedExperiment`
+  `gDRutils::convert_se_assay_to_dt(se, "Averaged", include_units = TRUE)`
+  and combo `SummarizedExperiment`
 
 - cl_name:
 
@@ -44,17 +45,38 @@ plot_dose_response_combo_panel(
   `Concentration_2`, and the last one - to the max of `Concentration_2`;
   the default is the orange-black palette
 
+- experiment_type:
+
+  string with the name or the key of an experiment type registered in
+  gDRutils (for example `"combination"` or `"combo"`), to label the
+  response axis with the label that the type declares for
+  `normalization_type`; see
+  [`plot_dose_response_sa`](https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_sa.md)
+
 ## Value
 
 `ggplot` object containing panel with plot with dose-response curves for
 selected cell line by drugs
+
+## Concentration unit
+
+The panels share the labels. The label of the concentration axis has the
+units of the drugs on the x-axes of the panels and the title of the
+legend has the units of the co-treatment drugs; they are read from the
+unit columns of `dt_average` as for
+[`plot_dose_response_combo`](https://gdrplatform.github.io/gDRplots/reference/plot_dose_response_combo.md).
+Where the drugs differ in unit, the label lists the units once each,
+since each curve keeps its own concentrations.
 
 ## Examples
 
 ``` r
 mae <- gDRutils::get_synthetic_data("combo_matrix")
 se <- mae[[gDRutils::get_supported_experiments("combo")]]
-dt_average <- gDRutils::convert_se_assay_to_dt(se, "Averaged")
+rd <- SummarizedExperiment::rowData(se)
+drugs <- unique(c(rd[["Gnumber"]], rd[["Gnumber_2"]]))
+se <- gDRutils::set_drug_units(se, stats::setNames(rep("uM", length(drugs)), drugs))
+dt_average <- gDRutils::convert_se_assay_to_dt(se, "Averaged", include_units = TRUE)
 
 cl_name <- "cellline_IB"
 

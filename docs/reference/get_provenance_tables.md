@@ -3,7 +3,7 @@
 Builds the tables shown in the "How These Numbers Were Produced" section
 of the processing report from the provenance that gDR records in each
 experiment (see
-[`get_SE_provenance`](https://gdrplatform.github.io/gDRstyle/reference/fit_provenance.html)):
+[`get_SE_provenance`](https://gdrplatform.github.io/gDRutils/reference/fit_provenance.html)):
 one row per fit, with the function, its version, its solver, its
 settings and the model, and one row per processing step, described in a
 sentence.

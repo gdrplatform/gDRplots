@@ -28,8 +28,8 @@ heatmap_combo_metrics_panel(
 - dt_excess:
 
   data.table representing data from the `excess` assay, outputted by
-  `gDRutils::convert_se_assay_to_dt(se, "excess")` and combo
-  `SummarizedExperiment`
+  `gDRutils::convert_se_assay_to_dt(se, "excess", include_units = TRUE)`
+  and combo `SummarizedExperiment`
 
 - dt_isobolograms:
 
@@ -101,6 +101,26 @@ assays for selected drugs and cell line with selected isoline and
 comparison of iso levels or list of `ggplot` object containing these
 plots.
 
+## Concentration unit
+
+Each axis shows the unit of its drug, read from the unit columns of
+`dt_excess`
+(`gDRutils::get_unit_columns(c("concentration", "concentration2"))`),
+which
+`gDRutils::convert_se_assay_to_dt(se, "excess", include_units = TRUE)`
+adds from the units that are stored with `se`
+([`gDRutils::set_drug_units()`](https://gdrplatform.github.io/gDRutils/reference/drug_units.html)),
+so the unit is the one of the object that the numbers come from. The two
+drugs can have different units, and the unit follows its drug when
+`swap_axes` is `TRUE`. The concentrations of a drug on one axis have one
+unit; two units for one drug are an error that asks for a conversion
+([`gDRutils::convert_concentration()`](https://gdrplatform.github.io/gDRutils/reference/concentration_units.html)).
+The numbers are not converted. A table without the unit columns is
+plotted as micromolar, with one warning of class
+`gDRplots_units_assumed` per R session. The unit is written with the
+micro sign by
+[`gDRutils::format_unit()`](https://gdrplatform.github.io/gDRutils/reference/concentration_units.html).
+
 ## Examples
 
 ``` r
@@ -110,7 +130,10 @@ drug2_name <- "drug_026"
 
 mae <- gDRutils::get_synthetic_data("combo_matrix")
 se <- mae[[gDRutils::get_supported_experiments("combo")]]
-dt_excess <- gDRutils::convert_se_assay_to_dt(se, "excess")
+rd <- SummarizedExperiment::rowData(se)
+drugs <- unique(c(rd[["Gnumber"]], rd[["Gnumber_2"]]))
+se <- gDRutils::set_drug_units(se, stats::setNames(rep("uM", length(drugs)), drugs))
+dt_excess <- gDRutils::convert_se_assay_to_dt(se, "excess", include_units = TRUE)
 dt_isobolograms <- gDRutils::convert_se_assay_to_dt(se, "isobolograms")
 
 heatmap_combo_metrics_panel(dt_excess,

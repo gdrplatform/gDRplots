@@ -26,7 +26,7 @@ pheatmap_qc(
 - dt_average:
 
   `data.table` representing data from the `Averaged` assay, outputted by
-  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html)
+  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html)
   and `SummarizedExperiment` with chosen data type: single-agent or
   combo
 

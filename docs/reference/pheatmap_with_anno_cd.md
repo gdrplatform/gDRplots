@@ -30,7 +30,7 @@ pheatmap_with_anno_cd(
 - dt_metrics:
 
   `data.table` representing data from the `Metrics` assay, outputted by
-  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html)
+  [`gDRutils::convert_se_assay_to_dt`](https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html)
   and co-dilution `SummarizedExperiment`, or combination
   `SummarizedExperiment` reduced to one series per drug pair,
   `series_col` value and cell line (for example the rows of one

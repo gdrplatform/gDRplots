@@ -21,6 +21,7 @@
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-calc_dose_rank.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-cgs_diff_by_cotrt.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-cgs_fgsea.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-copy_drug_2_to_drug_1.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-create_PRISM_plot_list.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-describe_fn_sentence.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-describe_gr.html</loc></url>
@@ -34,10 +35,14 @@
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-escape_md_text.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-fill_pheatmap_annotation.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-format_dose_list.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_axis_units.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_codilution_series.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_combo_axis_labels.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_combo_curves_colors.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_combo_panel_type.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_combo_score_breaks.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_conc_axis_label.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_conc_axis_ticks.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_cotreatment_series.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_data_type.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_excess_palette.html</loc></url>
@@ -46,6 +51,7 @@
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_info_from_names.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_iso_colors.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_n_top_asssoc.html</loc></url>
+<url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_normalization_label.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_pair_tables.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_pheatmap_cluster_param.html</loc></url>
 <url><loc>https://gdrplatform.github.io/gDRplots/reference/dot-get_pheatmap_fontsize.html</loc></url>

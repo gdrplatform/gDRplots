@@ -13,7 +13,7 @@ concentration, so each curve starts at the effect of the fixed drug."></head><bo
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.10</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,7 +54,8 @@ concentration, so each curve starts at the effect of the fixed drug.</p>
 <span>  <span class="va">drug1_name</span>,</span>
 <span>  <span class="va">drug2_name</span>,</span>
 <span>  <span class="va">fixed_drug</span>,</span>
-<span>  <span class="va">id_cols</span></span>
+<span>  <span class="va">id_cols</span>,</span>
+<span>  fixed_unit <span class="op">=</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/concentration_units.html" class="external-link">get_default_concentration_unit</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -83,6 +84,11 @@ from <code>.get_pair_tables</code></p></dd>
 <dt id="arg-id-cols">id_cols<a class="anchor" aria-label="anchor" href="#arg-id-cols"></a></dt>
 <dd><p>named list with the identifier columns <code>drug_name</code>, <code>drug_name_2</code>,
 <code>conc</code> and <code>conc_2</code></p></dd>
+
+
+<dt id="arg-fixed-unit">fixed_unit<a class="anchor" aria-label="anchor" href="#arg-fixed-unit"></a></dt>
+<dd><p>string with the unit of the fixed drug, for the legend title; the default unit
+by default</p></dd>
 
 </dl></div>
     <div class="section level2">

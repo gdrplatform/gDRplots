@@ -11,7 +11,8 @@ prep_nested_plot_chunk(
   chunk_name,
   link_list = NULL,
   dwn_list = NULL,
-  header_level = 2
+  header_level = 2,
+  experiment_type = NULL
 )
 ```
 
@@ -22,7 +23,7 @@ prep_nested_plot_chunk(
   named list with generated plots to be shown in tabs; list of plots in
   nested hierarchy, where last 4th level is plot and 3rd level is
   `normalization_type` described by one of: "GR" ("GR Value") or "RV"
-  ("Relative Viability")#'
+  ("Relative Viability")
 
 - chunk_name:
 
@@ -45,6 +46,19 @@ prep_nested_plot_chunk(
 
   An integer specifying the markdown header level to use (e.g., 1 for
   \`#\`, 2 for \`##\`, etc.).
+
+- experiment_type:
+
+  string with the name or the key of an experiment type registered in
+  gDRutils (for example `"single-agent"` or `"sa"`;
+  [`gDRutils::get_supported_experiments()`](https://gdrplatform.github.io/gDRutils/reference/get_supported_experiments.html)
+  lists the built-in types); the headers of the third level then show
+  the label that the type declares for each `normalization_type`
+  ([`gDRutils::get_experiment_type`](https://gdrplatform.github.io/gDRutils/reference/get_experiment_type.html)).
+  `NULL` (default) keeps the headers "Relative Viability" and "GR
+  Value". A header that the type does not declare has the same text as
+  without the type, and a type that is not registered gives a warning
+  and the same headers as without the type.
 
 ## Value
 

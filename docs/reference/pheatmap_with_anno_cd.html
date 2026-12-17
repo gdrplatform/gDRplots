@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.10</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,7 +57,7 @@
 <span>  annotation_row <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  annotation_col <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  annotation_colors <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  series_col <span class="op">=</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/identifiers.html" class="external-link">get_env_identifiers</a></span><span class="op">(</span><span class="st">"concentration2"</span><span class="op">)</span></span>
+<span>  series_col <span class="op">=</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/identifiers.html" class="external-link">get_env_identifiers</a></span><span class="op">(</span><span class="st">"concentration2"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -67,7 +67,7 @@
 
 <dl><dt id="arg-dt-metrics">dt_metrics<a class="anchor" aria-label="anchor" href="#arg-dt-metrics"></a></dt>
 <dd><p><code>data.table</code> representing data from the <code>Metrics</code> assay,
-outputted by  <code><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">gDRutils::convert_se_assay_to_dt</a></code>
+outputted by  <code><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">gDRutils::convert_se_assay_to_dt</a></code>
 and co-dilution <code>SummarizedExperiment</code>, or combination <code>SummarizedExperiment</code>
 reduced to one series per drug pair, <code>series_col</code> value and cell line
 (for example the rows of one <code>dilution_drug</code>)</p></dd>
@@ -168,10 +168,10 @@ fixed concentration of the co-treatment fits of a combination experiment)</p></d
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">mae</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"combo_codilution_small"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="va">mae</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"combo"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">mae</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"combo_codilution_small"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="va">mae</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"combo"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
 <span class="r-in"><span><span class="co"># the co-dilution fits: one series per drug pair and dose ratio</span></span></span>
-<span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span>se <span class="op">=</span> <span class="va">se</span>,</span></span>
+<span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span>se <span class="op">=</span> <span class="va">se</span>,</span></span>
 <span class="r-in"><span>                                               assay_name <span class="op">=</span> <span class="st">"Metrics"</span><span class="op">)</span><span class="op">[</span><span class="va">dilution_drug</span> <span class="op">==</span> <span class="st">"codilution"</span><span class="op">]</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">output</span> <span class="op">&lt;-</span> <span class="fu">pheatmap_with_anno_cd</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_metrics</span>, series_col <span class="op">=</span> <span class="st">"ratio"</span><span class="op">)</span></span></span>
@@ -224,8 +224,8 @@ fixed concentration of the co-treatment fits of a combination experiment)</p></d
 <span class="r-plt img"><img src="pheatmap_with_anno_cd-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># co-dilution and co-treatment fits of a combination experiment</span></span></span>
-<span class="r-in"><span><span class="va">se_combo</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"combo_matrix_small"</span><span class="op">)</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"combo"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
-<span class="r-in"><span><span class="va">dt_combo</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span>se <span class="op">=</span> <span class="va">se_combo</span>, assay_name <span class="op">=</span> <span class="st">"Metrics"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">se_combo</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"combo_matrix_small"</span><span class="op">)</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"combo"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">dt_combo</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span>se <span class="op">=</span> <span class="va">se_combo</span>, assay_name <span class="op">=</span> <span class="st">"Metrics"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">output</span> <span class="op">&lt;-</span> <span class="fu">pheatmap_with_anno_cd</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_combo</span><span class="op">[</span><span class="va">dilution_drug</span> <span class="op">==</span> <span class="st">"codilution"</span><span class="op">]</span>,</span></span>
 <span class="r-in"><span>                                series_col <span class="op">=</span> <span class="st">"ratio"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">output</span> <span class="op">&lt;-</span> <span class="fu">pheatmap_with_anno_cd</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_combo</span><span class="op">[</span><span class="va">dilution_drug</span> <span class="op">==</span> <span class="st">"drug_1"</span><span class="op">]</span>,</span></span>

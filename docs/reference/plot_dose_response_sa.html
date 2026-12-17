@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gDRplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.10</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,7 +51,8 @@
 <span>  plot_averaged_flag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  plot_fit_flag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  fit_source <span class="op">=</span> <span class="st">"gDR"</span>,</span>
-<span>  keep_all_groups <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  keep_all_groups <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  experiment_type <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -61,13 +62,13 @@
 
 <dl><dt id="arg-dt-metrics">dt_metrics<a class="anchor" aria-label="anchor" href="#arg-dt-metrics"></a></dt>
 <dd><p>data.table representing data from the <code>Metrics</code> assay,
-outputted by <code>gDRutils::convert_se_assay_to_dt(se, "Metrics")</code>
+outputted by <code>gDRutils::convert_se_assay_to_dt(se, "Metrics", include_units = TRUE)</code>
 and single-agent <code>SummarizedExperiment</code></p></dd>
 
 
 <dt id="arg-dt-average">dt_average<a class="anchor" aria-label="anchor" href="#arg-dt-average"></a></dt>
 <dd><p>data.table representing data from the <code>Averaged</code> assay,
-outputted by <code>gDRutils::convert_se_assay_to_dt(se, "Averaged")</code>
+outputted by <code>gDRutils::convert_se_assay_to_dt(se, "Averaged", include_units = TRUE)</code>
 and single-agent <code>SummarizedExperiment</code></p></dd>
 
 
@@ -116,6 +117,16 @@ plots of the same groups have the same legend and colours; it has an effect only
 <code>group_names</code> is given, and an empty plot (no data for <code>selection_name</code>) has no
 legend either way</p></dd>
 
+
+<dt id="arg-experiment-type">experiment_type<a class="anchor" aria-label="anchor" href="#arg-experiment-type"></a></dt>
+<dd><p>string with the name or the key of an experiment type registered in gDRutils
+(for example <code>"single-agent"</code> or <code>"sa"</code>; <code><a href="https://gdrplatform.github.io/gDRutils/reference/get_supported_experiments.html" class="external-link">gDRutils::get_supported_experiments()</a></code>
+lists the built-in types), to label the response axis with the label that the type declares for
+<code>normalization_type</code>
+(<code><a href="https://gdrplatform.github.io/gDRutils/reference/get_experiment_type.html" class="external-link">gDRutils::get_experiment_type</a></code>); <code>NULL</code> (default)
+labels it with <code>normalization_type</code>. A type that does not declare the normalization type
+gives <code>normalization_type</code>, and a type that is not registered gives a warning and the same label.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -125,15 +136,36 @@ legend either way</p></dd>
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
     <p>inspired by the <code>grob_SA</code> function written by Marc Hafner</p>
     </div>
+    <div class="section level2">
+    <h2 id="concentration-unit">Concentration unit<a class="anchor" aria-label="anchor" href="#concentration-unit"></a></h2>
+
+
+<p>The concentration axis shows the unit of the concentrations that are drawn. The unit is read from
+the unit columns of the tables (<code>gDRutils::get_unit_columns("concentration")</code>), which
+<code>gDRutils::convert_se_assay_to_dt(se, assay_name, include_units = TRUE)</code> adds from the units
+that are stored with <code>se</code> (<code><a href="https://gdrplatform.github.io/gDRutils/reference/drug_units.html" class="external-link">gDRutils::set_drug_units()</a></code>), so the unit is the one of the
+object that the numbers come from. The numbers are not converted. A curve has one unit. The curves
+of drugs with different units keep their own concentrations, and the axis lists the units once
+each; a drug without data is not drawn, so its unit is not listed. A table without the unit
+columns is plotted as micromolar (<code><a href="https://gdrplatform.github.io/gDRutils/reference/concentration_units.html" class="external-link">gDRutils::get_default_concentration_unit()</a></code>), with one
+warning of class <code>gDRplots_units_assumed</code> per R session. The unit is assumed in the same way
+when only one of the two tables that are drawn, the metrics table and the averaged table, has the
+unit columns, so both are made with <code>include_units = TRUE</code>. A unit with the source
+<code>assumed</code> is drawn as it is: the warning about it is the one of
+<code><a href="https://gdrplatform.github.io/gDRutils/reference/drug_units.html" class="external-link">gDRutils::get_drug_units()</a></code>, given when the table is made. The unit is written with the
+micro sign by <code><a href="https://gdrplatform.github.io/gDRutils/reference/concentration_units.html" class="external-link">gDRutils::format_unit()</a></code>.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">mae</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"small"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="va">mae</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"sa"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">mae</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_synthetic_data.html" class="external-link">get_synthetic_data</a></span><span class="op">(</span><span class="st">"small"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="va">mae</span><span class="op">[[</span><span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"sa"</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">drugs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu">SummarizedExperiment</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">rowData</a></span><span class="op">(</span><span class="va">se</span><span class="op">)</span><span class="op">[[</span><span class="st">"Gnumber"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">se</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/drug_units.html" class="external-link">set_drug_units</a></span><span class="op">(</span><span class="va">se</span>, <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"uM"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">drugs</span><span class="op">)</span><span class="op">)</span>, <span class="va">drugs</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">selected_drug</span> <span class="op">&lt;-</span> <span class="st">"drug_002"</span></span></span>
 <span class="r-in"><span><span class="va">group_var</span> <span class="op">&lt;-</span> <span class="st">"CellLineName"</span></span></span>
-<span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Metrics"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">dt_average</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Averaged"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Metrics"</span>, include_units <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dt_average</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Averaged"</span>, include_units <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">celline_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">dt_metrics</span><span class="op">[[</span><span class="va">group_var</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">plot_dose_response_sa</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_metrics</span>,</span></span>
@@ -143,12 +175,21 @@ legend either way</p></dd>
 <span class="r-in"><span>                      group_names <span class="op">=</span> <span class="va">celline_names</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_dose_response_sa-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># the label of the normalization type</span></span></span>
+<span class="r-in"><span><span class="fu">plot_dose_response_sa</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_metrics</span>,</span></span>
+<span class="r-in"><span>                      dt_average <span class="op">=</span> <span class="va">dt_average</span>,</span></span>
+<span class="r-in"><span>                      selection_name <span class="op">=</span> <span class="va">selected_drug</span>,</span></span>
+<span class="r-in"><span>                      group_var <span class="op">=</span> <span class="va">group_var</span>,</span></span>
+<span class="r-in"><span>                      group_names <span class="op">=</span> <span class="va">celline_names</span>,</span></span>
+<span class="r-in"><span>                      experiment_type <span class="op">=</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/get_supported_experiments.html" class="external-link">get_supported_experiments</a></span><span class="op">(</span><span class="st">"sa"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plot_dose_response_sa-2.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">plot_dose_response_sa</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_metrics</span>,</span></span>
 <span class="r-in"><span>                      dt_average <span class="op">=</span> <span class="cn">NULL</span>,</span></span>
 <span class="r-in"><span>                      selection_name <span class="op">=</span> <span class="va">selected_drug</span>,</span></span>
 <span class="r-in"><span>                      group_var <span class="op">=</span> <span class="va">group_var</span>,</span></span>
 <span class="r-in"><span>                      group_names <span class="op">=</span> <span class="va">celline_names</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_dose_response_sa-2.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plot_dose_response_sa-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">plot_dose_response_sa</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_metrics</span>,</span></span>
 <span class="r-in"><span>                      dt_average <span class="op">=</span> <span class="cn">NULL</span>,</span></span>
@@ -156,12 +197,12 @@ legend either way</p></dd>
 <span class="r-in"><span>                      group_var <span class="op">=</span> <span class="va">group_var</span>,</span></span>
 <span class="r-in"><span>                      group_names <span class="op">=</span> <span class="va">celline_names</span>,</span></span>
 <span class="r-in"><span>                      colors_vec <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"blue"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_dose_response_sa-3.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plot_dose_response_sa-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">selected_cellline</span> <span class="op">&lt;-</span> <span class="st">"cellline_HB"</span></span></span>
 <span class="r-in"><span><span class="va">group_var</span> <span class="op">&lt;-</span> <span class="st">"DrugName"</span></span></span>
-<span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Metrics"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">dt_average</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRstyle/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Averaged"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dt_metrics</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Metrics"</span>, include_units <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dt_average</span> <span class="op">&lt;-</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Averaged"</span>, include_units <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">group_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">dt_metrics</span><span class="op">[[</span><span class="va">group_var</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">plot_dose_response_sa</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_metrics</span>,</span></span>
@@ -169,7 +210,7 @@ legend either way</p></dd>
 <span class="r-in"><span>                      selection_name <span class="op">=</span> <span class="va">selected_cellline</span>,</span></span>
 <span class="r-in"><span>                      group_var <span class="op">=</span> <span class="va">group_var</span>,</span></span>
 <span class="r-in"><span>                      group_names <span class="op">=</span> <span class="va">group_names</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_dose_response_sa-4.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plot_dose_response_sa-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">plot_dose_response_sa</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_metrics</span>,</span></span>
 <span class="r-in"><span>                      dt_average <span class="op">=</span> <span class="va">dt_average</span>,</span></span>
@@ -177,7 +218,7 @@ legend either way</p></dd>
 <span class="r-in"><span>                      group_var <span class="op">=</span> <span class="va">group_var</span>,</span></span>
 <span class="r-in"><span>                      group_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="va">group_names</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                      colors_vec <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lightblue"</span>, <span class="st">"orange"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_dose_response_sa-5.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plot_dose_response_sa-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">my_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"drug_004"</span> <span class="op">=</span> <span class="st">"black"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">my_widths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"drug_002"</span> <span class="op">=</span> <span class="fl">0.5</span>, <span class="st">"drug_003"</span> <span class="op">=</span> <span class="fl">0.5</span>, <span class="st">"drug_004"</span> <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
@@ -192,7 +233,7 @@ legend either way</p></dd>
 <span class="r-in"><span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_linewidth_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">my_widths</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"Drugs by color"</span>, linewidth <span class="op">=</span> <span class="st">"Drugs by linewidth"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_dose_response_sa-6.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plot_dose_response_sa-7.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressMessages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/warning.html" class="external-link">suppressWarnings</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="fu">plot_dose_response_sa</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="va">dt_metrics</span>,</span></span>
@@ -203,7 +244,16 @@ legend either way</p></dd>
 <span class="r-in"><span>                        colors_vec <span class="op">=</span> <span class="st">"black"</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>linetype <span class="op">=</span> <span class="va">group_var</span>, color <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_dose_response_sa-7.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plot_dose_response_sa-8.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># tables without the unit columns are plotted as micromolar, with one warning per R session</span></span></span>
+<span class="r-in"><span><span class="fu">plot_dose_response_sa</span><span class="op">(</span>dt_metrics <span class="op">=</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Metrics"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                      dt_average <span class="op">=</span> <span class="fu">gDRutils</span><span class="fu">::</span><span class="fu"><a href="https://gdrplatform.github.io/gDRutils/reference/convert_se_assay_to_dt.html" class="external-link">convert_se_assay_to_dt</a></span><span class="op">(</span><span class="va">se</span>, <span class="st">"Averaged"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                      selection_name <span class="op">=</span> <span class="va">selected_cellline</span>,</span></span>
+<span class="r-in"><span>                      group_var <span class="op">=</span> <span class="va">group_var</span>,</span></span>
+<span class="r-in"><span>                      group_names <span class="op">=</span> <span class="va">group_names</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>the table has no concentration-unit column (Concentration_unit): the concentrations are plotted as uM, which is assumed and not read from the data. Make the table with gDRutils::convert_se_assay_to_dt(se, assay_name, include_units = TRUE) to plot the unit that the object stores. This warning is given once per R session.</span>
+<span class="r-plt img"><img src="plot_dose_response_sa-9.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
