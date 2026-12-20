@@ -36,7 +36,7 @@ Imports:
     ggplot2 (>= 4.0.0),
     ggrepel,
     ggtext,
-    gDRutils (>= 1.13.38),
+    gDRutils (>= 1.13.40),
     patchwork,
     pheatmap,
     RColorBrewer,
