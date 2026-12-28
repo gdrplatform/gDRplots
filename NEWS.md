@@ -1,3 +1,6 @@
+## gDRplots 1.1.16 - 2026-12-28
+* add the argument `experiment_type` to the single-agent metric boxplots, labelling the metric as the record does
+
 ## gDRplots 1.1.14 - 2026-12-22
 * change the default `normalization_type` of the plots to the first one of the experiment type, "GR" if built in
 * add an error that names a normalization the experiment type does not declare, so a registered type can plot its own
