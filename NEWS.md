@@ -1,3 +1,6 @@
+## gDRplots 1.1.19 - 2026-12-31
+* refactor the metric pheatmap: move repeated code of metric boxplots to internal helpers
+
 ## gDRplots 1.1.18 - 2026-12-30
 * refactor the metric boxplots: move repeated code of metric boxplots to internal helpers
 * unify single-agent and combination metric boxplots

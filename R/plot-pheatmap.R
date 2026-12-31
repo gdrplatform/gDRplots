@@ -205,14 +205,7 @@ pheatmap_qc <- function(
   names(drug_annotation_colors) <- drug_to_colored
 
   # dendrogram
-  max_dim_matrix_cluster <-
-    .get_setting("MAX_DIM_MATRIX_CLUSTER")
-  gDR_cluster_condition <- any(dim(mat_cvd) < max_dim_matrix_cluster)  # gDR standard
-  if (cluster_rows) {
-    cluster_rows <- .get_pheatmap_cluster_param(mat_to_cluster = mat_cvd,
-                                                distfun = distfun,
-                                                additional_condition = gDR_cluster_condition)
-  }
+  cluster_rows <- .get_pheatmap_dendrograms(mat_cvd, cluster_rows, cluster_cols = FALSE, distfun)[["rows"]]
 
   # heatmap labels
   if (lbl_by_CellLineName) {
@@ -473,11 +466,12 @@ pheatmap_with_anno_sa <- function(
                   identity)
 
   # prep matrix
-  mat_cvd_raw <- prep_pheatmap_matrix(dt_response = dt_metrics,
-                                      normalization_type = normalization_type,
-                                      metric = metric,
-                                      fit_source = fit_source,
-                                      experiment_type = gDRutils::get_supported_experiments("sa"))
+  mat_cvd_raw <-
+    prep_pheatmap_matrix(dt_response = dt_metrics,
+                         normalization_type = normalization_type,
+                         metric = metric,
+                         fit_source = fit_source,
+                         experiment_type = gDRutils::get_supported_experiments("sa"))
 
   if (is.null(dt_metrics_capped)) {
     mat_cvd <- mat_cvd_raw
@@ -485,129 +479,50 @@ pheatmap_with_anno_sa <- function(
     # the warning about a fit source without rows was raised for dt_metrics above
     filter_expr <- substitute(normalization_type == norm_type & fit_source == fit_src,
                               list(norm_type = normalization_type, fit_src = fit_source))
-    mat_cvd <- prep_pheatmap_matrix(dt_response = dt_metrics_capped[eval(filter_expr)],
-                                    normalization_type = normalization_type,
-                                    metric = metric,
-                                    fit_source = fit_source,
-                                    experiment_type = gDRutils::get_supported_experiments("sa"))
+    mat_cvd <-
+      prep_pheatmap_matrix(dt_response = dt_metrics_capped[eval(filter_expr)],
+                           normalization_type = normalization_type,
+                           metric = metric,
+                           fit_source = fit_source,
+                           experiment_type = gDRutils::get_supported_experiments("sa"))
   }
 
-  # check completeness of annotation
+  # complete, order and trim annotation
   if (!is.null(annotation_col)) {
-    annotation_col <- .fill_pheatmap_annotation(dt_anno = annotation_col,
-                                                mat_with_metric = mat_cvd,
-                                                anno_var = cellline_name)
-    ls_output[["data"]][["annotation_col"]] <- annotation_col
-
-    rownames(annotation_col) <- annotation_col[[cellline_name]] # required by pheatmap::pheatmap
-    # order matrix
-    mat_cvd <- mat_cvd[rownames(annotation_col), , drop = FALSE]
-    mat_cvd_raw <- mat_cvd_raw[rownames(annotation_col), , drop = FALSE]
-
-    # trim annotation
-    if (is.finite(max_hm_lbl_length)) {
-      ls_too_long_lbl <-
-        vapply(names(annotation_col), function(nm) any(nchar(annotation_col[[nm]]) > max_hm_lbl_length), logical(1))
-      if (any(ls_too_long_lbl)) {
-        ls_col <- names(annotation_col)[ls_too_long_lbl]
-        annotation_col[, (ls_col) := lapply(.SD, .trim_labels, max_lbl_length = max_hm_lbl_length),
-                       .SDcols = ls_col]
-
-        rownames(annotation_col) <- annotation_col[[cellline_name]] # update
-        rownames(mat_cvd) <- annotation_col[[cellline_name]] # update
-      }
-    }
-    annotation_col <- annotation_col[, .SD, .SDcol = -cellline_name] # required by pheatmap::pheatmap
+    anno <- .prep_pheatmap_annotation(annotation_col, mat_cvd, mat_cvd_raw,
+                                      anno_var = cellline_name,
+                                      max_hm_lbl_length = max_hm_lbl_length)
+    ls_output[["data"]][["annotation_col"]] <- anno[["anno_output"]]
+    annotation_col <- anno[["anno"]]
+    mat_cvd <- anno[["mat"]]
+    mat_cvd_raw <- anno[["mat_raw"]]
   }
-
   if (!is.null(annotation_row)) {
-    annotation_row <- .fill_pheatmap_annotation(dt_anno = annotation_row,
-                                                mat_with_metric = mat_cvd,
-                                                anno_var = drug_name)
-    ls_output[["data"]][["annotation_row"]] <- annotation_row
-
-    rownames(annotation_row) <- annotation_row[[drug_name]] # required by pheatmap::pheatmap
-    # order matrix
-    mat_cvd <- mat_cvd[, rownames(annotation_row), drop = FALSE]
-    mat_cvd_raw <- mat_cvd_raw[, rownames(annotation_row), drop = FALSE]
-
-    # trim annotation
-    if (is.finite(max_hm_lbl_length)) {
-      ls_too_long_lbl <-
-        vapply(names(annotation_row), function(nm) any(nchar(annotation_row[[nm]]) > max_hm_lbl_length), logical(1))
-      if (any(ls_too_long_lbl)) {
-        ls_col <- names(annotation_row)[ls_too_long_lbl]
-        annotation_row[, (ls_col) := lapply(.SD, .trim_labels, max_lbl_length = max_hm_lbl_length),
-                       .SDcols = ls_col]
-
-        rownames(annotation_row) <- annotation_row[[drug_name]] # update
-        colnames(mat_cvd) <- annotation_row[[drug_name]] # update
-      }
-    }
-
-    annotation_row <- annotation_row[, .SD, .SDcol = -drug_name] # required by pheatmap::pheatmap
+    anno <- .prep_pheatmap_annotation(annotation_row, mat_cvd, mat_cvd_raw,
+                                      anno_var = drug_name,
+                                      max_hm_lbl_length = max_hm_lbl_length)
+    ls_output[["data"]][["annotation_row"]] <- anno[["anno_output"]]
+    annotation_row <- anno[["anno"]]
+    mat_cvd <- anno[["mat"]]
+    mat_cvd_raw <- anno[["mat_raw"]]
   }
-
-  if (!is.null(annotation_colors)) {
-    # trim annotation
-    if (is.finite(max_hm_lbl_length)) {
-      ls_too_long_lbl <-
-        vapply(names(annotation_colors), function(nm) {
-          any(nchar(names(annotation_colors[[nm]])) > max_hm_lbl_length) }, logical(1))
-      if (any(ls_too_long_lbl) && is.finite(max_hm_lbl_length)) {
-        for (nm in names(annotation_colors)[ls_too_long_lbl]) {
-          names(annotation_colors[[nm]]) <-
-            .trim_labels(lbls_vec = names(annotation_colors[[nm]]),
-                         max_lbl_length = max_hm_lbl_length)
-        }
-      }
-    }
-    # filling missing values
-    if (!is.null(annotation_col)) {
-      annotation_colors <- fill_ann_color_map(dt_ann = annotation_col,
-                                              map_ann = annotation_colors)
-    }
-    if (!is.null(annotation_row)) {
-      annotation_colors <- fill_ann_color_map(dt_ann = annotation_row,
-                                              map_ann = annotation_colors)
-    }
-  }
+  annotation_colors <-
+    .prep_ann_color_map(annotation_colors, annotation_col, annotation_row,
+                        max_hm_lbl_length = max_hm_lbl_length)
 
   ls_output[["data"]][["matrix"]] <-
-    data.table::as.data.table(mat_cvd_raw, keep.rownames = cellline_name)
+    data.table::as.data.table(mat_cvd_raw,
+                              keep.rownames = cellline_name)
 
-  # trim colnames & rownames for matrix
-  if (is.finite(max_hm_lbl_length)) {
-    if (any(nchar(colnames(mat_cvd)) > max_hm_lbl_length)) {
-      colnames(mat_cvd) <- .trim_labels(lbls_vec = colnames(mat_cvd),
-                                        max_lbl_length = max_hm_lbl_length)
-    }
-    if (any(nchar(rownames(mat_cvd)) > max_hm_lbl_length)) {
-      rownames(mat_cvd) <- .trim_labels(lbls_vec = rownames(mat_cvd),
-                                        max_lbl_length = max_hm_lbl_length)
-    }
-  }
+  mat_cvd <- .trim_hm_dimnames(mat_cvd,
+                               max_hm_lbl_length = max_hm_lbl_length)
 
   # flip
   t_mat_cvd <- t(mat_cvd)
   t_mat_cvd[] <- vapply(t_mat_cvd, function(x) qmfun(x), numeric(1))
 
   # dendrogram
-  max_dim_matrix_cluster <-
-    .get_setting("MAX_DIM_MATRIX_CLUSTER")
-  gDR_cluster_condition <- any(dim(t_mat_cvd) < max_dim_matrix_cluster)  # gDR standard
-  if (cluster_rows) {
-    cluster_rows <-
-      .get_pheatmap_cluster_param(mat_to_cluster = t_mat_cvd,
-                                  distfun = distfun,
-                                  additional_condition = gDR_cluster_condition)
-  }
-  if (cluster_cols) {
-    cluster_cols <-
-      .get_pheatmap_cluster_param(mat_to_cluster = t(t_mat_cvd),
-                                  distfun = distfun,
-                                  additional_condition = gDR_cluster_condition)
-  }
+  dendrograms <- .get_pheatmap_dendrograms(t_mat_cvd, cluster_rows, cluster_cols, distfun)
 
   # prep hm color palette
   min_val <- if (all(is.infinite(t_mat_cvd) | is.na(t_mat_cvd))) {
@@ -625,52 +540,22 @@ pheatmap_with_anno_sa <- function(
   }
 
   breaks <- seq(from = min_val, to = max_val, length.out = no_breaks + 1)
-  hm_color_palette <- if (is.null(colors_vec) || !all(vapply(colors_vec, is_valid_color, logical(1)))) {
-    .get_smooth_palette(no_breaks)
-  } else {
-    grDevices::colorRampPalette(colors_vec)(no_breaks)
-  }
+  hm_color_palette <- .get_hm_palette(colors_vec, no_breaks)
 
-  # display numbers - for readability, turn it off for matrices larger than 15x15
-  display_numbers_flag <- !any(dim(t_mat_cvd) > c(15, 15))
-  number_color <-
-    if (any(vapply(hm_color_palette, is_color_dark, logical(1))) && display_numbers_flag) {
-      mat_ <- .get_pheatmap_number_color(mat_with_metric = t_mat_cvd,
-                                         colors_vec = hm_color_palette,
-                                         breaks = breaks)
-      if (inherits(cluster_rows, "hclust")) mat_ <- mat_[cluster_rows$order, ]
-      if (inherits(cluster_cols, "hclust")) mat_ <- mat_[, cluster_cols$order]
-      mat_
-    } else {
-      "black"
-    }
-
-  fontsize_col <- .get_pheatmap_fontsize(t_mat_cvd, "col")
+  number_color <- .prep_pheatmap_number_color(t_mat_cvd, hm_color_palette, breaks,
+                                              dendrograms[["rows"]], dendrograms[["cols"]])
 
   ls_output[["heatmap"]] <-
-    pheatmap::pheatmap(mat = t_mat_cvd,
-                       scale = "none",
-                       display_numbers = display_numbers_flag,
-                       number_color = number_color,
-                       fontsize_number = 8,
-                       color = hm_color_palette,
-                       breaks = breaks,
-                       border_color = "lightgrey",
-                       angle_col = 90,
-                       main = hm_title,
-                       fontsize = 8,
-                       fontsize_col = fontsize_col,
-                       na_col = "darkgray",
-                       # dendrogram
-                       cluster_rows = cluster_rows,
-                       cluster_cols = cluster_cols,
-                       treeheight_row = 25,
-                       treeheight_col = 25,
-                       # manual annotation
-                       annotation_row = annotation_row,
-                       annotation_col = annotation_col,
-                       annotation_colors = annotation_colors,
-                       silent = TRUE)
+    .plot_pheatmap_with_anno(t_mat_cvd,
+                             hm_color_palette = hm_color_palette,
+                             breaks = breaks,
+                             number_color = number_color,
+                             hm_title = hm_title,
+                             cluster_rows = dendrograms[["rows"]],
+                             cluster_cols = dendrograms[["cols"]],
+                             annotation_row = annotation_row,
+                             annotation_col = annotation_col,
+                             annotation_colors = annotation_colors)
 
   return(ls_output)
 }
@@ -861,65 +746,33 @@ pheatmap_with_anno_cd <- function(
                   identity)
 
   # prep matrix
-  mat_cvd <- prep_pheatmap_matrix(dt_response = dt_metrics,
-                                  normalization_type = normalization_type,
-                                  metric = metric,
-                                  fit_source = fit_source,
-                                  experiment_type = gDRutils::get_supported_experiments("cd"),
-                                  series_col = series_col)
+  mat_cvd <-
+    prep_pheatmap_matrix(dt_response = dt_metrics,
+                         normalization_type = normalization_type,
+                         metric = metric,
+                         fit_source = fit_source,
+                         experiment_type = gDRutils::get_supported_experiments("cd"),
+                         series_col = series_col)
 
-  # check completeness of annotation
+  # complete and order annotation (no label trimming)
   if (!is.null(annotation_col)) {
-    annotation_col <- .fill_pheatmap_annotation(dt_anno = annotation_col,
-                                                mat_with_metric = mat_cvd,
-                                                anno_var = cellline_name)
-    ls_output[["data"]][["annotation_col"]] <- annotation_col
-
-    rownames(annotation_col) <- annotation_col[[cellline_name]] # required by pheatmap::pheatmap
-    annotation_col <- annotation_col[, .SD, .SDcol = -cellline_name]
-    # order matrix
-    mat_cvd <- mat_cvd[rownames(annotation_col), , drop = FALSE]
+    anno <- .prep_pheatmap_annotation(annotation_col, mat_cvd, mat_raw = NULL,
+                                      anno_var = cellline_name, max_hm_lbl_length = Inf)
+    ls_output[["data"]][["annotation_col"]] <- anno[["anno_output"]]
+    annotation_col <- anno[["anno"]]
+    mat_cvd <- anno[["mat"]]
   }
-
   if (!is.null(annotation_row)) {
-    annotation_row$DrugCombination <-
-      paste(annotation_row[[drug_name]], "x", paste0(annotation_row[[drug_name_2]], "__", annotation_row[[series_col]]))
-
-    if (!all(colnames(mat_cvd) %in% annotation_row[["DrugCombination"]])) {
-      tab_missing_ann <- data.table::data.table(
-        missing = colnames(mat_cvd)[!colnames(mat_cvd) %in% annotation_row[["DrugCombination"]]]
-      )
-      data.table::setnames(tab_missing_ann, "missing", "DrugCombination")
-      tab_missing_ann[, c(drug_name, drug_name_2) := data.table::tstrsplit(DrugCombination, " x ", fixed = TRUE)]
-      tab_missing_ann[, c(drug_name_2, series_col) := data.table::tstrsplit(get(drug_name_2), "__", fixed = TRUE)]
-      tab_missing_ann[[series_col]] <- as.numeric(tab_missing_ann[[series_col]])
-
-      annotation_row <- data.table::rbindlist(list(annotation_row, tab_missing_ann), fill = TRUE)
-    }
-    # data.table::nafill does not support character
-    cols <- names(annotation_row)[!names(annotation_row) %in% c(drug_name, drug_name_2, series_col, "DrugCombination")]
-    data.table::setorderv(annotation_row, cols = cols, na.last = TRUE)
-    annotation_row[, (cols) := lapply(.SD, change_NA_into_char, "NA"), .SDcols = cols, drop = FALSE]
-    # select annotation acc to matrix
-    annotation_row <- annotation_row[DrugCombination %in% colnames(mat_cvd), ]
-    ls_output[["data"]][["annotation_row"]] <- annotation_row[, !c("DrugCombination"), with = FALSE]
-
-    rownames(annotation_row) <- annotation_row[["DrugCombination"]] # required by pheatmap::pheatmap
-    annotation_row <-
-      annotation_row[, .SD, .SDcols = -c(drug_name, drug_name_2, series_col, "DrugCombination")]
-    # order matrix
-    mat_cvd <- mat_cvd[, rownames(annotation_row), drop = FALSE]
+    anno <- .prep_pheatmap_annotation_combo(annotation_row, mat_cvd, mat_raw = NULL,
+                                            anno_vars = c(drug_name, drug_name_2, series_col),
+                                            max_hm_lbl_length = Inf)
+    ls_output[["data"]][["annotation_row"]] <- anno[["anno_output"]]
+    annotation_row <- anno[["anno"]]
+    mat_cvd <- anno[["mat"]]
   }
-
-  # filling missing values
-  if (!is.null(annotation_col) && !is.null(annotation_colors)) {
-    annotation_colors <- fill_ann_color_map(dt_ann = annotation_col,
-                                            map_ann = annotation_colors)
-  }
-  if (!is.null(annotation_row) && !is.null(annotation_colors)) {
-    annotation_colors <- fill_ann_color_map(dt_ann = annotation_row,
-                                            map_ann = annotation_colors)
-  }
+  annotation_colors <-
+    .prep_ann_color_map(annotation_colors, annotation_col, annotation_row,
+                        max_hm_lbl_length = Inf)
 
   ls_output[["data"]][["matrix"]] <-
     data.table::as.data.table(mat_cvd, keep.rownames = cellline_name)
@@ -929,19 +782,7 @@ pheatmap_with_anno_cd <- function(
   t_mat_cvd[] <- vapply(t_mat_cvd, function(x) purrr::quietly(qmfun)(x)$result, numeric(1))
 
   # dendrogram
-  max_dim_matrix_cluster <-
-    .get_setting("MAX_DIM_MATRIX_CLUSTER")
-  gDR_cluster_condition <- any(dim(t_mat_cvd) < max_dim_matrix_cluster)  # gDR standard
-  if (cluster_rows) {
-    cluster_rows <- .get_pheatmap_cluster_param(mat_to_cluster = t_mat_cvd,
-                                                distfun = distfun,
-                                                additional_condition = gDR_cluster_condition)
-  }
-  if (cluster_cols) {
-    cluster_cols <- .get_pheatmap_cluster_param(mat_to_cluster = t(t_mat_cvd),
-                                                distfun = distfun,
-                                                additional_condition = gDR_cluster_condition)
-  }
+  dendrograms <- .get_pheatmap_dendrograms(t_mat_cvd, cluster_rows, cluster_cols, distfun)
 
   # prep hm color palette
   min_val <- min(t_mat_cvd, na.rm = TRUE)
@@ -957,52 +798,22 @@ pheatmap_with_anno_cd <- function(
   }
 
   breaks <- seq(from = min_val, to = max_val, length.out = no_breaks + 1)
-  hm_color_palette <- if (is.null(colors_vec) || !all(vapply(colors_vec, is_valid_color, logical(1)))) {
-    .get_smooth_palette(no_breaks)
-  } else {
-    grDevices::colorRampPalette(colors_vec)(no_breaks)
-  }
+  hm_color_palette <- .get_hm_palette(colors_vec, no_breaks)
 
-  # display numbers - for readability, turn it off for matrices larger than 15x15
-  display_numbers_flag <- !any(dim(t_mat_cvd) > c(15, 15))
-  number_color <-
-    if (any(vapply(hm_color_palette, is_color_dark, logical(1))) && display_numbers_flag) {
-      mat_ <- .get_pheatmap_number_color(mat_with_metric = t_mat_cvd,
-                                         colors_vec = hm_color_palette,
-                                         breaks = breaks)
-      if (inherits(cluster_rows, "hclust")) mat_ <- mat_[cluster_rows$order, ]
-      if (inherits(cluster_cols, "hclust")) mat_ <- mat_[, cluster_cols$order]
-      mat_
-    } else {
-      "black"
-    }
-
-  fontsize_col <- .get_pheatmap_fontsize(t_mat_cvd, "col")
+  number_color <- .prep_pheatmap_number_color(t_mat_cvd, hm_color_palette, breaks,
+                                              dendrograms[["rows"]], dendrograms[["cols"]])
 
   ls_output[["heatmap"]] <-
-    pheatmap::pheatmap(mat = t_mat_cvd,
-                       scale = "none",
-                       display_numbers = display_numbers_flag,
-                       number_color = number_color,
-                       fontsize_number = 8,
-                       color = hm_color_palette,
-                       breaks = breaks,
-                       border_color = "lightgrey",
-                       angle_col = 90,
-                       main = hm_title,
-                       fontsize = 8,
-                       fontsize_col = fontsize_col,
-                       na_col = "darkgray",
-                       # dendrogram
-                       cluster_rows = cluster_rows,
-                       cluster_cols = cluster_cols,
-                       treeheight_row = 25,
-                       treeheight_col = 25,
-                       # manual annotation
-                       annotation_row = annotation_row,
-                       annotation_col = annotation_col,
-                       annotation_colors = annotation_colors,
-                       silent = TRUE)
+    .plot_pheatmap_with_anno(t_mat_cvd,
+                             hm_color_palette = hm_color_palette,
+                             breaks = breaks,
+                             number_color = number_color,
+                             hm_title = hm_title,
+                             cluster_rows = dendrograms[["rows"]],
+                             cluster_cols = dendrograms[["cols"]],
+                             annotation_row = annotation_row,
+                             annotation_col = annotation_col,
+                             annotation_colors = annotation_colors)
 
   return(ls_output)
 }
@@ -1148,12 +959,13 @@ pheatmap_with_anno_combo <- function(
   # prep matrix
   # cell lines and combinations without scores (e.g. no GR values) are kept
   # and shown as NA instead of being dropped from the heatmap
-  mat_cvd <- prep_pheatmap_matrix(dt_response = dt_scores,
-                                  normalization_type = normalization_type,
-                                  metric = metric,
-                                  fit_source = fit_source,
-                                  experiment_type = gDRutils::get_supported_experiments("combo"),
-                                  remove_na_only = FALSE)
+  mat_cvd <-
+    prep_pheatmap_matrix(dt_response = dt_scores,
+                         normalization_type = normalization_type,
+                         metric = metric,
+                         fit_source = fit_source,
+                         experiment_type = gDRutils::get_supported_experiments("combo"),
+                         remove_na_only = FALSE)
   mat_cvd_raw <- mat_cvd
 
   # edge-case (no valid data in the matrix, usually matrix with NAs only)
@@ -1161,196 +973,64 @@ pheatmap_with_anno_combo <- function(
     return(ls_output)
   }
 
-  # check completeness of annotation
+  # complete, order and trim annotation
   if (!is.null(annotation_col)) {
-    annotation_col <- .fill_pheatmap_annotation(dt_anno = annotation_col,
-                                                mat_with_metric = mat_cvd,
-                                                anno_var = cellline_name)
-    ls_output[["data"]][["annotation_col"]] <- annotation_col
-
-    rownames(annotation_col) <- annotation_col[[cellline_name]] # required by pheatmap::pheatmap
-    # order matrix
-    mat_cvd <- mat_cvd[rownames(annotation_col), , drop = FALSE]
-    mat_cvd_raw <- mat_cvd_raw[rownames(annotation_col), , drop = FALSE]
-
-    # trim annotation
-    if (is.finite(max_hm_lbl_length)) {
-      ls_too_long_lbl <-
-        vapply(names(annotation_col), function(nm) any(nchar(annotation_col[[nm]]) > max_hm_lbl_length), logical(1))
-      if (any(ls_too_long_lbl)) {
-        ls_col <- names(annotation_col)[ls_too_long_lbl]
-        annotation_col[, (ls_col) := lapply(.SD, .trim_labels, max_lbl_length = max_hm_lbl_length),
-                       .SDcols = ls_col]
-
-        rownames(annotation_col) <- annotation_col[[cellline_name]] # update
-        rownames(mat_cvd) <- annotation_col[[cellline_name]] # update
-      }
-    }
-
-    annotation_col <- annotation_col[, .SD, .SDcol = -cellline_name]
+    anno <-
+      .prep_pheatmap_annotation(annotation_col, mat_cvd, mat_cvd_raw,
+                                anno_var = cellline_name, max_hm_lbl_length = max_hm_lbl_length)
+    ls_output[["data"]][["annotation_col"]] <- anno[["anno_output"]]
+    annotation_col <- anno[["anno"]]
+    mat_cvd <- anno[["mat"]]
+    mat_cvd_raw <- anno[["mat_raw"]]
   }
-
   if (!is.null(annotation_row)) {
-    annotation_row$DrugCombination <-
-      paste(annotation_row[[drug_name]], "x", annotation_row[[drug_name_2]])
-
-    if (!all(colnames(mat_cvd) %in% annotation_row[["DrugCombination"]])) {
-      tab_missing_ann <- data.table::data.table(
-        missing = colnames(mat_cvd)[!colnames(mat_cvd) %in% annotation_row[["DrugCombination"]]]
-      )
-      data.table::setnames(tab_missing_ann, "missing", "DrugCombination")
-      tab_missing_ann[, c(drug_name, drug_name_2) := data.table::tstrsplit(DrugCombination, " x ", fixed = TRUE)]
-
-      annotation_row <- data.table::rbindlist(list(annotation_row, tab_missing_ann), fill = TRUE)
-    }
-    # data.table::nafill does not support character
-    cols <- names(annotation_row)[!names(annotation_row) %in% c(drug_name, drug_name_2, "DrugCombination")]
-    data.table::setorderv(annotation_row, cols = cols, na.last = TRUE)
-    annotation_row[, (cols) := lapply(.SD, change_NA_into_char, "NA"), .SDcols = cols, drop = FALSE]
-    # select annotation acc to matrix
-    annotation_row <- annotation_row[DrugCombination %in% colnames(mat_cvd), ]
-    ls_output[["data"]][["annotation_row"]] <- annotation_row[, !c("DrugCombination"), with = FALSE]
-
-    rownames(annotation_row) <- annotation_row[["DrugCombination"]] # required by pheatmap::pheatmap
-    # order matrix
-    mat_cvd <- mat_cvd[, rownames(annotation_row), drop = FALSE]
-    mat_cvd_raw <- mat_cvd_raw[, rownames(annotation_row), drop = FALSE]
-
-    # trim annotation
-    if (is.finite(max_hm_lbl_length)) {
-      ls_too_long_lbl <-
-        vapply(names(annotation_row), function(nm) any(nchar(annotation_row[[nm]]) > max_hm_lbl_length), logical(1))
-      if (any(ls_too_long_lbl)) {
-        ls_col <- names(annotation_row)[ls_too_long_lbl]
-        annotation_row[, (ls_col) := lapply(.SD, .trim_labels, max_lbl_length = max_hm_lbl_length),
-                       .SDcols = ls_col]
-
-        if (any(ls_col %in% c(drug_name, drug_name_2))) {
-          annotation_row$DrugCombination <-
-            paste(annotation_row[[drug_name]], "x", annotation_row[[drug_name_2]])
-        }
-
-        rownames(annotation_row) <- annotation_row[["DrugCombination"]] # update
-        colnames(mat_cvd) <- annotation_row[["DrugCombination"]] # update
-      }
-    }
-
-    annotation_row <- annotation_row[, .SD, .SDcol = -c(drug_name, drug_name_2, "DrugCombination")]
+    anno <- .prep_pheatmap_annotation_combo(annotation_row, mat_cvd, mat_cvd_raw,
+                                            anno_vars = c(drug_name, drug_name_2),
+                                            max_hm_lbl_length = max_hm_lbl_length)
+    ls_output[["data"]][["annotation_row"]] <- anno[["anno_output"]]
+    annotation_row <- anno[["anno"]]
+    mat_cvd <- anno[["mat"]]
+    mat_cvd_raw <- anno[["mat_raw"]]
   }
-
-  if (!is.null(annotation_colors)) {
-    # trim annotation
-    if (is.finite(max_hm_lbl_length)) {
-      ls_too_long_lbl <-
-        vapply(names(annotation_colors), function(nm) {
-          any(nchar(names(annotation_colors[[nm]])) > max_hm_lbl_length) }, logical(1))
-      if (any(ls_too_long_lbl) && is.finite(max_hm_lbl_length)) {
-        for (nm in names(annotation_colors)[ls_too_long_lbl]) {
-          names(annotation_colors[[nm]]) <-
-            .trim_labels(lbls_vec = names(annotation_colors[[nm]]),
-                         max_lbl_length = max_hm_lbl_length)
-        }
-      }
-    }
-
-    # filling missing values
-    if (!is.null(annotation_col)) {
-      annotation_colors <- fill_ann_color_map(dt_ann = annotation_col,
-                                              map_ann = annotation_colors)
-    }
-    if (!is.null(annotation_row)) {
-      annotation_colors <- fill_ann_color_map(dt_ann = annotation_row,
-                                              map_ann = annotation_colors)
-    }
-  }
+  annotation_colors <-
+    .prep_ann_color_map(annotation_colors, annotation_col, annotation_row,
+                        max_hm_lbl_length = max_hm_lbl_length)
 
   ls_output[["data"]][["matrix"]] <-
     data.table::as.data.table(mat_cvd_raw, keep.rownames = cellline_name)
-  # trim colnames & rownames for matrix
-  if (is.finite(max_hm_lbl_length)) {
-    if (any(nchar(colnames(mat_cvd)) > max_hm_lbl_length)) {
-      dt_lbls <- data.table::data.table(src = colnames(mat_cvd))
-      drug_1 <- drug_2 <- trimmed <- NULL
-      dt_lbls[, c("drug_1", "drug_2") := data.table::tstrsplit(src, " x ", fixed = TRUE)]
-      dt_lbls[, c("drug_1", "drug_2") := lapply(.SD, .trim_labels, max_lbl_length = max_hm_lbl_length),
-              .SDcols = c("drug_1", "drug_2")]
-      dt_lbls[, trimmed := paste(drug_1, drug_2, sep = " x ")]
-      colnames(mat_cvd) <- dt_lbls[["trimmed"]]
-    }
-    if (any(nchar(rownames(mat_cvd)) > max_hm_lbl_length)) {
-      rownames(mat_cvd) <- .trim_labels(lbls_vec = rownames(mat_cvd),
-                                        max_lbl_length = max_hm_lbl_length)
-    }
-  }
+  # each drug of a combination is trimmed separately
+  mat_cvd <- .trim_hm_dimnames(mat_cvd,
+                               max_hm_lbl_length = max_hm_lbl_length,
+                               split_col_drugs = TRUE)
 
   # flip
   t_mat_cvd <- t(mat_cvd)
 
   # dendrogram
-  max_dim_matrix_cluster <-
-    .get_setting("MAX_DIM_MATRIX_CLUSTER")
-  gDR_cluster_condition <- any(dim(t_mat_cvd) < max_dim_matrix_cluster)  # gDR standard
-  if (cluster_rows) {
-    cluster_rows <- .get_pheatmap_cluster_param(mat_to_cluster = t_mat_cvd,
-                                                distfun = distfun,
-                                                additional_condition = gDR_cluster_condition,
-                                                na_rows_last = TRUE)
-  }
-  if (cluster_cols) {
-    cluster_cols <- .get_pheatmap_cluster_param(mat_to_cluster = t(t_mat_cvd),
-                                                distfun = distfun,
-                                                additional_condition = gDR_cluster_condition,
-                                                na_rows_last = TRUE)
-  }
+  dendrograms <-
+    .get_pheatmap_dendrograms(t_mat_cvd, cluster_rows, cluster_cols, distfun, na_rows_last = TRUE)
 
   # prep hm color palette
   breaks <- .get_combo_score_breaks(t_mat_cvd, metric, no_breaks)
-  hm_color_palette <- if (is.null(colors_vec) || !all(vapply(colors_vec, is_valid_color, logical(1)))) {
-    .get_excess_palette(no_breaks)
-  } else {
-    grDevices::colorRampPalette(colors_vec)(no_breaks)
-  }
+  hm_color_palette <- .get_hm_palette(colors_vec, no_breaks,
+                                      default_fun = .get_excess_palette)
 
-  # display numbers - for readability, turn it off for matrices larger than 15x15
-  display_numbers_flag <- !any(dim(t_mat_cvd) > c(15, 15))
+  # the heatmap uses black numbers, not number_color
   number_color <-
-    if (any(vapply(hm_color_palette, is_color_dark, logical(1))) && display_numbers_flag) {
-      mat_ <- .get_pheatmap_number_color(mat_with_metric = t_mat_cvd,
-                                         colors_vec = hm_color_palette,
-                                         breaks = breaks)
-      if (inherits(cluster_rows, "hclust")) mat_ <- mat_[cluster_rows$order, ]
-      if (inherits(cluster_cols, "hclust")) mat_ <- mat_[, cluster_cols$order]
-      mat_
-    } else {
-      "black"
-    }
-
-  fontsize_col <- .get_pheatmap_fontsize(t_mat_cvd, "col")
+    .prep_pheatmap_number_color(t_mat_cvd, hm_color_palette, breaks,
+                                dendrograms[["rows"]], dendrograms[["cols"]])
 
   ls_output[["heatmap"]] <-
-    pheatmap::pheatmap(t_mat_cvd,
-                       scale = "none",
-                       display_numbers = display_numbers_flag,
-                       number_color = "black",
-                       fontsize_number = 8,
-                       color = hm_color_palette,
-                       breaks = breaks,
-                       border_color = "lightgrey",
-                       angle_col = 90,
-                       main = hm_title,
-                       fontsize = 8,
-                       fontsize_col = fontsize_col,
-                       na_col = "darkgray",
-                       # dendrogram
-                       cluster_rows = cluster_rows,
-                       cluster_cols = cluster_cols,
-                       treeheight_row = 25,
-                       treeheight_col = 25,
-                       # manual annotation
-                       annotation_row = annotation_row,
-                       annotation_col = annotation_col,
-                       annotation_colors = annotation_colors,
-                       silent = TRUE)
+    .plot_pheatmap_with_anno(t_mat_cvd,
+                             hm_color_palette = hm_color_palette,
+                             breaks = breaks,
+                             number_color = "black",
+                             hm_title = hm_title,
+                             cluster_rows = dendrograms[["rows"]],
+                             cluster_cols = dendrograms[["cols"]],
+                             annotation_row = annotation_row,
+                             annotation_col = annotation_col,
+                             annotation_colors = annotation_colors)
   return(ls_output)
 }
 
@@ -1557,14 +1237,13 @@ pheatmap_with_anno_combo_metrics <- function(
   ls_output <- list(data = list(matrix = NULL, annotation_col = NULL, annotation_row = NULL), heatmap = NULL)
 
   if (!is.null(annotation_col)) {
-    annotation_col <- .fill_pheatmap_annotation(annotation_col, t(mat_cvd), cellline_name_id)
-    ls_output[["data"]][["annotation_col"]] <- annotation_col
-
-    rownames(annotation_col) <- annotation_col[[cellline_name_id]]
-    annotation_col <- annotation_col[, .SD, .SDcol = -cellline_name_id]
-
-    mat_cvd <- mat_cvd[, rownames(annotation_col), drop = FALSE]
-    mat_cvd_raw <- mat_cvd_raw[, rownames(annotation_col), drop = FALSE]
+    # cell lines are the columns here: the helper takes them as rows
+    anno <- .prep_pheatmap_annotation(annotation_col, t(mat_cvd), t(mat_cvd_raw),
+                                      anno_var = cellline_name_id, max_hm_lbl_length = Inf)
+    ls_output[["data"]][["annotation_col"]] <- anno[["anno_output"]]
+    annotation_col <- anno[["anno"]]
+    mat_cvd <- t(anno[["mat"]])
+    mat_cvd_raw <- t(anno[["mat_raw"]])
   }
 
   row_meta <- unique(dt_sub[Treatment_Key %in% rownames(mat_cvd),
@@ -1649,19 +1328,7 @@ pheatmap_with_anno_combo_metrics <- function(
     }
   }
 
-  max_dim <- .get_setting("MAX_DIM_MATRIX_CLUSTER")
-  can_cluster <- any(dim(mat_cvd) < max_dim)
-
-  cl_rows <- if (cluster_rows) {
-    .get_pheatmap_cluster_param(mat_cvd, distfun, can_cluster)
-    } else {
-      FALSE
-    }
-  cl_cols <- if (cluster_cols) {
-    .get_pheatmap_cluster_param(t(mat_cvd), distfun, can_cluster)
-    } else {
-      FALSE
-    }
+  dendrograms <- .get_pheatmap_dendrograms(mat_cvd, cluster_rows, cluster_cols, distfun)
 
   valid_vals <- mat_cvd[!is.infinite(mat_cvd)]
   min_val <- if (length(valid_vals) > 0) {
@@ -1689,13 +1356,7 @@ pheatmap_with_anno_combo_metrics <- function(
   breaks <- seq(min_val, max_val, length.out = no_breaks + 1)
 
 
-  hm_colors <- if (is.null(colors_vec) || !all(vapply(colors_vec,
-                                                      is_valid_color,
-                                                      logical(1)))) {
-    .get_smooth_palette(no_breaks)
-  } else {
-    grDevices::colorRampPalette(colors_vec)(no_breaks)
-  }
+  hm_color_palette <- .get_hm_palette(colors_vec, no_breaks)
 
   ls_output[["data"]][["matrix"]] <- data.table::as.data.table(mat_cvd_raw, keep.rownames = "Treatment_Key")
 
@@ -1704,8 +1365,8 @@ pheatmap_with_anno_combo_metrics <- function(
   ls_output[["heatmap"]] <- pheatmap::pheatmap(
     mat = mat_cvd,
     scale = "none",
-    display_numbers = !any(dim(mat_cvd) > c(15, 15)),
-    color = hm_colors,
+    display_numbers = .is_hm_numbers_displayable(mat_cvd),
+    color = hm_color_palette,
     breaks = breaks,
     border_color = "lightgrey",
     angle_col = 90,
@@ -1714,8 +1375,8 @@ pheatmap_with_anno_combo_metrics <- function(
     fontsize_col = .get_pheatmap_fontsize(mat_cvd, "col"),
     fontsize_row = .get_pheatmap_fontsize(mat_cvd, "row"),
     na_col = "darkgray",
-    cluster_rows = cl_rows,
-    cluster_cols = cl_cols,
+    cluster_rows = dendrograms[["rows"]],
+    cluster_cols = dendrograms[["cols"]],
     annotation_row = anno_df,
     annotation_col = annotation_col,
     annotation_colors = annotation_colors,
